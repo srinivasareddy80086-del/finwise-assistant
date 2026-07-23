@@ -12,3 +12,6 @@ sqlglot>=25.0
 # Phase 6: anomaly detection (IsolationForest comparison, eval report charts)
 scikit-learn>=1.5
 matplotlib>=3.8
+
+# Phase 7: forecasting (SARIMA)
+statsmodels>=0.14

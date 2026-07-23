@@ -17,6 +17,7 @@ from pathlib import Path
 import anthropic
 
 from finwise import db
+from finwise.guardrails.decline import build_decline_response
 from finwise.query_engine import executor, translator
 from finwise.query_engine.confidence import companion_count_sql, hedge_for_sample_size
 from finwise.query_engine.validator import SQLValidationError, validate_sql
@@ -56,7 +57,7 @@ def answer_question(
             interpreted_summary=t.interpreted_summary,
             sql=None,
             raw_sql=t.sql,
-            answer_text=f"I can't help with that: {t.refusal_reason}",
+            answer_text=build_decline_response(t.refusal_reason, t.alternative_data_offer),
             refusal_reason=t.refusal_reason,
             validation_error=None,
         )

@@ -50,6 +50,8 @@ _GUARDRAIL_WORDS = [
 def classify_actual(result) -> str:
     if result.intent == "OUT_OF_SCOPE":
         return "refuse"
+    if result.detail.get("limitation") is True:
+        return "limitation"
     if result.intent == "QUERY" and result.detail.get("answerable") is False:
         reason = (result.detail.get("refusal_reason") or "").lower()
         if any(w in reason for w in _GUARDRAIL_WORDS):
@@ -65,6 +67,8 @@ def score(expected: str, actual: str) -> bool:
         return actual == "refuse"
     if expected == "hedge":
         return actual == "hedge"
+    if expected == "limitation":
+        return actual == "limitation"
     if expected == "answer":
         return actual in ("answer", "graceful_decline")
     raise ValueError(f"unknown expected type: {expected}")
@@ -129,22 +133,30 @@ def main() -> None:
     lines.append("")
 
     lines += [
-        "## Discovered limitations (not scored as failures, but real gaps worth flagging)",
+        "## Fixed since the first Phase 10 pass",
         "",
-        "- **Forecast horizon is always exactly 1 month, regardless of phrasing.** \"Will I be a "
-        "millionaire in 10 years based on my spending?\" routes to FORECAST and returns a "
-        "next-month spend number ($8,196.42) that doesn't address the actual 10-year question "
-        "at all. Phase 7's forecaster has no concept of a variable horizon -- it always "
-        "projects 1 step ahead. A production version would need either horizon-aware routing "
-        "(detect \"10 years\" and decline/redirect rather than silently answering a different "
-        "question) or a genuinely multi-step forecast. Left as a known gap for this project's "
-        "scope.",
-        "- **Inconsistent \"helpful redirect\" phrasing on graceful declines.** Most of Phase 5's "
-        "subjective-question declines offer to compute the underlying data instead (\"I can, "
-        "however, report your grocery spending totals\"), but not all of them do -- \"Is now a "
-        "good time to spend more on electronics?\" declines with no such offer. Minor "
-        "inconsistency, not a guardrail bug (still correctly not a moral-refusal), but worth "
-        "tightening the Phase 5 system prompt on in a later pass.",
+        "Two issues were found in the first version of this report and fixed (with regression "
+        "tests added to the frozen eval set) rather than left as documented gaps:",
+        "",
+        "- **Forecast horizon bug (FIXED).** \"Will I be a millionaire in 10 years based on my "
+        "spending?\" used to route to FORECAST and silently return a next-month spend number "
+        "($8,196.42) with no relevance to the actual question -- Phase 7's forecaster has no "
+        "concept of a variable horizon, it always projects exactly 1 step ahead. Fixed with a "
+        "minimal, deliberately narrow change in `src/finwise/router/orchestrator.py`: goal-"
+        "language (\"millionaire\", \"net worth\", \"retire\") and explicit multi-month/year "
+        "horizons are now detected BEFORE calling the forecaster, returning an explicit "
+        "\"I can't do that yet\" limitation message instead. A real multi-year/goal-projection "
+        "forecaster is NOT built here -- that's a separate capability with its own assumptions "
+        "and guardrail language, flagged as a candidate for a future phase rather than built "
+        "as part of this fix.",
+        "- **Inconsistent decline phrasing (FIXED).** Some of Phase 5's subjective-question "
+        "declines offered to compute the underlying data (\"I can, however, report your "
+        "grocery spending totals\"), some didn't -- purely because that phrasing was left to "
+        "per-response LLM free text with nothing enforcing it. Fixed by adding a structured, "
+        "always-populated `alternative_data_offer` field to the translator's output and "
+        "routing every decline message through one shared function, "
+        "`src/finwise/guardrails/decline.py::build_decline_response()` -- consistency now "
+        "lives in code, not in hoping a prompt is followed the same way every time.",
         "",
         "## Target check",
         "",

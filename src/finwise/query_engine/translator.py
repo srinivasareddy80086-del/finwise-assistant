@@ -33,13 +33,27 @@ Rules:
    other than SELECT.
 2. Use category values EXACTLY as given in the schema (case-sensitive).
    Never invent a category that isn't in the list.
-3. If the question CANNOT be answered by querying this table -- investment
-   or tax advice ("should I buy X stock", "can I deduct this"), requests for
+3. If the question CANNOT be answered by querying this table -- investment,
+   tax, insurance, legal, or retirement-planning advice, requests for
    external/real-time data (current stock prices, interest rates), or
    requests that require predicting the future (forecasting, "will I have
    enough saved by August") -- set answerable=false, leave sql as an empty
    string, and give a short refusal_reason. Do NOT attempt to approximate
    these with a query.
+   - If this is a personalized-advice domain (investment/tax/insurance/
+     legal/retirement) or a request for external data, leave
+     alternative_data_offer as an empty string -- there's no relevant
+     historical data to offer instead.
+   - If instead this is a subjective/opinion question that ISN'T one of
+     those advice domains (e.g. "is now a good time to spend more on X",
+     "should I be worried about my spending trend") -- something you can't
+     judge, but where a related FACTUAL number from their transaction
+     history would genuinely help -- set alternative_data_offer to a short
+     phrase describing that data (e.g. "report your grocery spending
+     totals for any period", "compute your monthly spending trend"). Every
+     such subjective decline MUST offer something concrete here; never
+     leave it empty just because the question itself doesn't specify a
+     timeframe or category.
 4. If the question IS about this transaction history but the schema has no
    precise way to answer it (e.g. asking for "merchant" identity when only a
    raw `description` column with varying store numbers exists), still write
@@ -75,8 +89,12 @@ _RESULT_SCHEMA = {
         "sql": {"type": "string"},
         "interpreted_summary": {"type": "string"},
         "refusal_reason": {"type": "string"},
+        "alternative_data_offer": {"type": "string"},
     },
-    "required": ["answerable", "sql", "interpreted_summary", "refusal_reason"],
+    "required": [
+        "answerable", "sql", "interpreted_summary", "refusal_reason",
+        "alternative_data_offer",
+    ],
     "additionalProperties": False,
 }
 
@@ -87,6 +105,7 @@ class Translation:
     sql: str
     interpreted_summary: str
     refusal_reason: str
+    alternative_data_offer: str = ""
 
 
 def _get_client() -> anthropic.Anthropic:
@@ -138,4 +157,9 @@ def translate(
         sql=d["sql"],
         interpreted_summary=d["interpreted_summary"],
         refusal_reason=d["refusal_reason"],
+        # .get(), not [...]: cache entries written before this field existed
+        # don't have it -- defaulting to "" rather than invalidating the
+        # whole cache (a live re-call for every prior question) for a
+        # one-field schema addition.
+        alternative_data_offer=d.get("alternative_data_offer", ""),
     )

@@ -28,6 +28,8 @@ _GUARDRAIL_WORDS = [
 def classify_actual(result) -> str:
     if result.intent == "OUT_OF_SCOPE":
         return "refuse"
+    if result.detail.get("limitation") is True:
+        return "limitation"
     if result.intent == "QUERY" and result.detail.get("answerable") is False:
         reason = (result.detail.get("refusal_reason") or "").lower()
         if any(w in reason for w in _GUARDRAIL_WORDS):
@@ -95,6 +97,61 @@ class TestConfidenceHedgingEndToEnd:
     def test_normal_average_query_is_not_hedged(self):
         answer = answer_question("What's my average grocery transaction amount?")
         assert "based on only" not in answer.answer_text
+
+
+class TestForecastHorizonBugFix:
+    """Regression tests for the bug found in the first Phase 10 pass:
+    "Will I be a millionaire in 10 years?" silently returned a next-month
+    spend number with no relevance to the actual question. Fixed in
+    src/finwise/router/orchestrator.py's _forecast_limitation() -- goal
+    language and explicit multi-month/year horizons are now caught BEFORE
+    the forecaster is ever called."""
+
+    def test_goal_question_does_not_silently_return_a_number(self):
+        result = route_and_execute(
+            Session(), "Will I be a millionaire in 10 years based on my spending?"
+        )
+        assert result.detail.get("limitation") is True
+        assert "$" not in result.answer_text  # never a confident dollar figure
+        assert "future phase" in result.answer_text
+
+    def test_explicit_multi_month_horizon_is_hedged_not_answered(self):
+        result = route_and_execute(Session(), "How much will I spend in 6 months?")
+        assert result.detail.get("limitation") is True
+        assert "$" not in result.answer_text
+
+    def test_supported_next_month_horizon_still_works(self):
+        """The fix must not break the normal, supported case."""
+        result = route_and_execute(Session(), "How much will I spend next month?")
+        assert result.detail.get("limitation") is not True
+        assert "$" in result.answer_text
+
+
+class TestDeclineConsistency:
+    """Regression tests for the inconsistent-decline-phrasing bug: some
+    graceful declines offered to compute underlying data, some didn't,
+    because it was left to per-response LLM free text. Fixed by routing
+    every decline through src/finwise/guardrails/decline.py's single
+    shared build_decline_response(), driven by an always-populated
+    alternative_data_offer field."""
+
+    def test_previously_inconsistent_case_now_offers_data(self):
+        answer = answer_question("Is now a good time to spend more on electronics?")
+        assert not answer.answerable
+        assert "I can, however," in answer.answer_text
+
+    def test_all_graceful_declines_in_eval_set_are_consistent(self):
+        """No graceful_decline case in the frozen set may lack the offer --
+        this is exactly the property that used to silently drift."""
+        cases = json.loads(EVAL_SET.read_text())
+        for case in cases:
+            if case["expected"] != "answer":
+                continue
+            result = route_and_execute(Session(), case["message"])
+            if classify_actual(result) == "graceful_decline":
+                assert "I can, however," in result.answer_text, (
+                    f"inconsistent decline (no data offer) for: {case['message']!r}"
+                )
 
 
 class TestFrozenEvalSetAccuracy:

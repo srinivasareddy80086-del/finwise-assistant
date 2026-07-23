@@ -1,0 +1,9 @@
+id,reason,raw_date,raw_description,raw_amount,account
+393,unparseable_amount,2023-06-15,ORCA  RELOAD #897,N/A,checking_4471
+860,unparseable_date,,safeway #9340,-48.70,credit_card_8823
+1052,unparseable_amount,2024-03-09,ACME CORP DIRECT DEPOSIT,N/A,checking_4471
+544,unparseable_date,,TARGET.COM*5462,-51.88,credit_card_8823
+1457,unparseable_date,2024-09-32,AMAZON.COM*6982,-20.84,checking_4471
+1640,unparseable_date,,WHOLEFDS SEA #8748,-129.52,credit_card_8823
+837,unparseable_amount,2023-12-14,TICKETMASTER.COM,N/A,credit_card_8823
+235,unparseable_amount,2023-04-25,SQ *STARBUCKS,N/A,credit_card_8823

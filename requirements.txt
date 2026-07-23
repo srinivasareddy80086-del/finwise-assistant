@@ -2,3 +2,6 @@
 # so the environment stays minimal and installs stay fast.
 python-dotenv>=1.0
 pytest>=8.0
+
+# Phase 4: Claude-based categorizer
+anthropic>=0.40

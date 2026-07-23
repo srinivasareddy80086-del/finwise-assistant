@@ -84,6 +84,36 @@ def walk_forward(series: list[float], n_holdout: int) -> dict:
     }
 
 
+# Holiday/irregular months within the 6-month eval window (Jul-Dec 2024).
+# Data-driven, not arbitrary: Nov/Dec are the visibly elevated months in
+# BOTH the spend series ($6,944/$7,937 vs. ~$5,700 for Jul-Oct) and the net
+# series (-$1,653/-$2,284 vs. near-zero for Jul-Oct) -- see the printed
+# series in the Phase 7 commit. Matches the generator's built-in seasonal
+# months for Shopping (Nov/Dec) and Travel/Utilities (Dec among others).
+HOLIDAY_MONTHS = {"2024-11", "2024-12"}
+
+
+def split_by_month_group(result: dict) -> dict:
+    """Separate MAE/RMSE for holiday/irregular vs. regular months within the
+    walk-forward window, for both methods."""
+    groups = {"regular": {"naive": [], "sarima": []}, "holiday": {"naive": [], "sarima": []}}
+    for month, ne, se in zip(result["months"], result["naive_errors"], result["sarima_errors"]):
+        group = "holiday" if month in HOLIDAY_MONTHS else "regular"
+        groups[group]["naive"].append(ne)
+        groups[group]["sarima"].append(se)
+
+    out = {}
+    for group, errors in groups.items():
+        out[group] = {
+            "n": len(errors["naive"]),
+            "naive_mae": mae(errors["naive"]) if errors["naive"] else None,
+            "naive_rmse": rmse(errors["naive"]) if errors["naive"] else None,
+            "sarima_mae": mae(errors["sarima"]) if errors["sarima"] else None,
+            "sarima_rmse": rmse(errors["sarima"]) if errors["sarima"] else None,
+        }
+    return out
+
+
 def chart_forecast_comparison(result: dict, title: str, out_path: Path) -> None:
     fig, ax = plt.subplots(figsize=(8, 4.5))
     x = range(len(result["months"]))
@@ -140,13 +170,27 @@ def main() -> None:
 
     spend_result = walk_forward(spend_series, WALK_FORWARD_MONTHS)
     net_result = walk_forward(net_series, WALK_FORWARD_MONTHS)
+    spend_groups = split_by_month_group(spend_result)
+    net_groups = split_by_month_group(net_result)
 
     print("\n=== Monthly spend forecast (walk-forward, last 6 months) ===")
     print(f"Naive:  MAE=${spend_result['naive_mae']:,.2f}  RMSE=${spend_result['naive_rmse']:,.2f}")
     print(f"SARIMA: MAE=${spend_result['sarima_mae']:,.2f}  RMSE=${spend_result['sarima_rmse']:,.2f}")
+    print(f"  Regular months (n={spend_groups['regular']['n']}): "
+          f"naive MAE=${spend_groups['regular']['naive_mae']:,.2f}, "
+          f"SARIMA MAE=${spend_groups['regular']['sarima_mae']:,.2f}")
+    print(f"  Holiday months (n={spend_groups['holiday']['n']}): "
+          f"naive MAE=${spend_groups['holiday']['naive_mae']:,.2f}, "
+          f"SARIMA MAE=${spend_groups['holiday']['sarima_mae']:,.2f}")
     print("\n=== Monthly net cash flow forecast (walk-forward, last 6 months) ===")
     print(f"Naive:  MAE=${net_result['naive_mae']:,.2f}  RMSE=${net_result['naive_rmse']:,.2f}")
     print(f"SARIMA: MAE=${net_result['sarima_mae']:,.2f}  RMSE=${net_result['sarima_rmse']:,.2f}")
+    print(f"  Regular months (n={net_groups['regular']['n']}): "
+          f"naive MAE=${net_groups['regular']['naive_mae']:,.2f}, "
+          f"SARIMA MAE=${net_groups['regular']['sarima_mae']:,.2f}")
+    print(f"  Holiday months (n={net_groups['holiday']['n']}): "
+          f"naive MAE=${net_groups['holiday']['naive_mae']:,.2f}, "
+          f"SARIMA MAE=${net_groups['holiday']['sarima_mae']:,.2f}")
 
     spend_chart = IMAGES_DIR / "phase7_spend_forecast.png"
     net_chart = IMAGES_DIR / "phase7_net_forecast.png"
@@ -216,6 +260,32 @@ def main() -> None:
         "",
         f"![Spend forecast]({spend_chart.relative_to(REPORT_OUT.parent).as_posix()})",
         "",
+        "### Regular vs. holiday/irregular months",
+        "",
+        "Split within the 6-month eval window: Nov/Dec 2024 (`HOLIDAY_MONTHS` in this script) "
+        "vs. Jul-Oct 2024 (\"regular\"). Data-driven, not arbitrary -- Nov/Dec are the visibly "
+        "elevated months in the actual series (see the per-month table below), consistent with "
+        "the generator's built-in Shopping/Travel/Utilities seasonality.",
+        "",
+        "| Group | n | Naive MAE | SARIMA MAE | Naive RMSE | SARIMA RMSE |",
+        "|---|---|---|---|---|---|",
+        f"| Regular (Jul-Oct) | {spend_groups['regular']['n']} | "
+        f"${spend_groups['regular']['naive_mae']:,.2f} | ${spend_groups['regular']['sarima_mae']:,.2f} | "
+        f"${spend_groups['regular']['naive_rmse']:,.2f} | ${spend_groups['regular']['sarima_rmse']:,.2f} |",
+        f"| Holiday (Nov-Dec) | {spend_groups['holiday']['n']} | "
+        f"${spend_groups['holiday']['naive_mae']:,.2f} | ${spend_groups['holiday']['sarima_mae']:,.2f} | "
+        f"${spend_groups['holiday']['naive_rmse']:,.2f} | ${spend_groups['holiday']['sarima_rmse']:,.2f} |",
+        "",
+        f"On regular months, SARIMA's MAE ({spend_groups['regular']['sarima_mae']:,.2f}) is "
+        f"{'worse' if spend_groups['regular']['sarima_mae'] > spend_groups['regular']['naive_mae'] else 'better'} "
+        f"than naive's ({spend_groups['regular']['naive_mae']:,.2f}) -- entirely the August "
+        f"overshoot (see per-month table below), since Jul/Sep/Oct are all close between "
+        f"methods. On holiday months, SARIMA's MAE "
+        f"(${spend_groups['holiday']['sarima_mae']:,.2f}) is clearly "
+        f"{'better' if spend_groups['holiday']['sarima_mae'] < spend_groups['holiday']['naive_mae'] else 'worse'} "
+        f"than naive's (${spend_groups['holiday']['naive_mae']:,.2f}) -- this is exactly where "
+        f"a seasonal-aware model should earn its keep, and it does.",
+        "",
         "### Per-month detail -- why MAE and RMSE disagree here",
         "",
         "| Month | Actual | Naive pred | Naive error | SARIMA pred | SARIMA error |",
@@ -249,6 +319,26 @@ def main() -> None:
         f"MAE change vs. naive: **{net_mae_improvement:+.1%}** (negative = SARIMA worse)",
         "",
         f"![Net cash flow forecast]({net_chart.relative_to(REPORT_OUT.parent).as_posix()})",
+        "",
+        "### Regular vs. holiday/irregular months (net cash flow)",
+        "",
+        "| Group | n | Naive MAE | SARIMA MAE | Naive RMSE | SARIMA RMSE |",
+        "|---|---|---|---|---|---|",
+        f"| Regular (Jul-Oct) | {net_groups['regular']['n']} | "
+        f"${net_groups['regular']['naive_mae']:,.2f} | ${net_groups['regular']['sarima_mae']:,.2f} | "
+        f"${net_groups['regular']['naive_rmse']:,.2f} | ${net_groups['regular']['sarima_rmse']:,.2f} |",
+        f"| Holiday (Nov-Dec) | {net_groups['holiday']['n']} | "
+        f"${net_groups['holiday']['naive_mae']:,.2f} | ${net_groups['holiday']['sarima_mae']:,.2f} | "
+        f"${net_groups['holiday']['naive_rmse']:,.2f} | ${net_groups['holiday']['sarima_rmse']:,.2f} |",
+        "",
+        "Naive wins in both groups. Note this ISN'T because net cash flow lacks holiday "
+        "volatility -- naive's own error jumps from regular to holiday months too "
+        f"(${net_groups['regular']['naive_mae']:,.2f} -> ${net_groups['holiday']['naive_mae']:,.2f}), "
+        "so the volatility is there. SARIMA just doesn't turn it into a usable signal: unlike "
+        "total spend, where Nov/Dec swing high for a broadly repeating reason (multiple "
+        "seasonal expense categories), net cash flow's holiday swings come from lumpier, less "
+        "month-specific events (a large purchase, an irregular transfer), which a seasonal-AR "
+        "term isn't built to anticipate.",
         "",
         "## Error comparison",
         "",

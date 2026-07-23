@@ -161,15 +161,19 @@ def evaluate_transaction_level_merchant(conn, injected: list[dict], threshold: f
 
     stat_p, stat_r, stat_f1 = prf(stat_tp, stat_fp, stat_fn)
     iso_p, iso_r, iso_f1 = prf(iso_tp, iso_fp, iso_fn)
+    n_real = len(real_rows)
+    stat_tn = n_real - stat_fp
+    iso_tn = n_real - iso_fp
     return {
-        "n_population": len(real_rows) + len(injected),
+        "n_population": n_real + len(injected),
+        "n_real": n_real,
         "n_injected": len(injected),
         "real_abs_z": real_abs_z,
         "injected_abs_z": injected_abs_z,
-        "statistical": {"tp": stat_tp, "fp": stat_fp, "fn": stat_fn,
+        "statistical": {"tp": stat_tp, "fp": stat_fp, "fn": stat_fn, "tn": stat_tn,
                          "precision": stat_p, "recall": stat_r, "f1": stat_f1,
                          "fp_detail": fp_detail},
-        "isolation_forest": {"tp": iso_tp, "fp": iso_fp, "fn": iso_fn,
+        "isolation_forest": {"tp": iso_tp, "fp": iso_fp, "fn": iso_fn, "tn": iso_tn,
                               "precision": iso_p, "recall": iso_r, "f1": iso_f1},
     }
 
@@ -192,7 +196,7 @@ def evaluate_month_level(conn, injected: list[dict], threshold: float) -> dict:
     real_totals = {c: monthly_totals(conn, c) for c in EXPENSE_CATEGORIES}
     injected_lookup = {(i["category"], i["month"]): i["total"] for i in injected}
 
-    tp = fp = fn = 0
+    tp = fp = fn = tn = 0
     seasonal_flagged = seasonal_total = 0
     nonseasonal_flagged = nonseasonal_total = 0
 
@@ -208,6 +212,8 @@ def evaluate_month_level(conn, injected: list[dict], threshold: float) -> dict:
                 fn += 1
             elif not is_injected and flagged:
                 fp += 1
+            else:
+                tn += 1
 
             if not is_injected and category in SEASONAL_MONTHS:
                 month_num = int(month.split("-")[1])
@@ -220,7 +226,7 @@ def evaluate_month_level(conn, injected: list[dict], threshold: float) -> dict:
 
     p, r, f1 = prf(tp, fp, fn)
     return {
-        "tp": tp, "fp": fp, "fn": fn, "precision": p, "recall": r, "f1": f1,
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn, "precision": p, "recall": r, "f1": f1,
         "seasonal_flag_rate": seasonal_flagged / seasonal_total if seasonal_total else None,
         "seasonal_flagged": seasonal_flagged, "seasonal_total": seasonal_total,
         "nonseasonal_flag_rate": nonseasonal_flagged / nonseasonal_total if nonseasonal_total else None,
@@ -444,6 +450,28 @@ def main() -> None:
         f"{merchant_new['isolation_forest']['tp']} | {merchant_new['isolation_forest']['fp']} | "
         f"{merchant_new['isolation_forest']['fn']} |",
         "",
+        "### Confusion matrices",
+        "",
+        f"Transaction-level population: {merchant_new['n_real']} real transactions (negatives) "
+        f"+ {merchant_new['n_injected']} injected anomalies (positives) = "
+        f"{merchant_new['n_population']} total.",
+        "",
+        "**Statistical (median/MAD), threshold 5.0**",
+        "",
+        "| | Predicted anomaly | Predicted normal |",
+        "|---|---|---|",
+        f"| **Actual anomaly** | TP = {final_stat['tp']} | FN = {final_stat['fn']} |",
+        f"| **Actual normal** | FP = {final_stat['fp']} | TN = {final_stat['tn']} |",
+        "",
+        "**IsolationForest**",
+        "",
+        "| | Predicted anomaly | Predicted normal |",
+        "|---|---|---|",
+        f"| **Actual anomaly** | TP = {merchant_new['isolation_forest']['tp']} | "
+        f"FN = {merchant_new['isolation_forest']['fn']} |",
+        f"| **Actual normal** | FP = {merchant_new['isolation_forest']['fp']} | "
+        f"TN = {merchant_new['isolation_forest']['tn']} |",
+        "",
         "### Remaining false positives (statistical method) -- root-caused",
         "",
         "| Category | Merchant key | Amount | z | Baseline median | Baseline MAD | Baseline n |",
@@ -471,6 +499,15 @@ def main() -> None:
         f"| {month_result['precision']:.1%} | {month_result['recall']:.1%} | "
         f"{month_result['f1']:.2f} | {month_result['tp']} | {month_result['fp']} | "
         f"{month_result['fn']} |",
+        "",
+        f"**Confusion matrix** ({len(EXPENSE_CATEGORIES) * 24 - month_result['tp'] - month_result['fn']} "
+        f"real (category, month) pairs as negatives + {month_result['tp'] + month_result['fn']} "
+        f"injected as positives = {len(EXPENSE_CATEGORIES) * 24} total)",
+        "",
+        "| | Predicted anomaly | Predicted normal |",
+        "|---|---|---|",
+        f"| **Actual anomaly** | TP = {month_result['tp']} | FN = {month_result['fn']} |",
+        f"| **Actual normal** | FP = {month_result['fp']} | TN = {month_result['tn']} |",
         "",
         "## 5. Known limitation, measured: seasonal false positives",
         "",

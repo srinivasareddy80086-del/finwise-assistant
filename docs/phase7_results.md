@@ -20,6 +20,17 @@ MAE change vs. naive: **-1.4%** (RMSE change: **+12.7%**)
 
 ![Spend forecast](images/phase7_spend_forecast.png)
 
+### Regular vs. holiday/irregular months
+
+Split within the 6-month eval window: Nov/Dec 2024 (`HOLIDAY_MONTHS` in this script) vs. Jul-Oct 2024 ("regular"). Data-driven, not arbitrary -- Nov/Dec are the visibly elevated months in the actual series (see the per-month table below), consistent with the generator's built-in Shopping/Travel/Utilities seasonality.
+
+| Group | n | Naive MAE | SARIMA MAE | Naive RMSE | SARIMA RMSE |
+|---|---|---|---|---|---|
+| Regular (Jul-Oct) | 4 | $108.83 | $241.84 | $110.81 | $329.67 |
+| Holiday (Nov-Dec) | 2 | $1,506.20 | $1,263.46 | $1,537.98 | $1,267.26 |
+
+On regular months, SARIMA's MAE (241.84) is worse than naive's (108.83) -- entirely the August overshoot (see per-month table below), since Jul/Sep/Oct are all close between methods. On holiday months, SARIMA's MAE ($1,263.46) is clearly better than naive's ($1,506.20) -- this is exactly where a seasonal-aware model should earn its keep, and it does.
+
 ### Per-month detail -- why MAE and RMSE disagree here
 
 | Month | Actual | Naive pred | Naive error | SARIMA pred | SARIMA error |
@@ -43,6 +54,15 @@ SARIMA's seasonal term correctly anticipates the Nov/Dec spike (built into the g
 MAE change vs. naive: **-196.2%** (negative = SARIMA worse)
 
 ![Net cash flow forecast](images/phase7_net_forecast.png)
+
+### Regular vs. holiday/irregular months (net cash flow)
+
+| Group | n | Naive MAE | SARIMA MAE | Naive RMSE | SARIMA RMSE |
+|---|---|---|---|---|---|
+| Regular (Jul-Oct) | 4 | $200.43 | $2,311.18 | $220.00 | $4,079.68 |
+| Holiday (Nov-Dec) | 2 | $1,809.31 | $1,924.21 | $1,809.70 | $1,937.46 |
+
+Naive wins in both groups. Note this ISN'T because net cash flow lacks holiday volatility -- naive's own error jumps from regular to holiday months too ($200.43 -> $1,809.31), so the volatility is there. SARIMA just doesn't turn it into a usable signal: unlike total spend, where Nov/Dec swing high for a broadly repeating reason (multiple seasonal expense categories), net cash flow's holiday swings come from lumpier, less month-specific events (a large purchase, an irregular transfer), which a seasonal-AR term isn't built to anticipate.
 
 ## Error comparison
 

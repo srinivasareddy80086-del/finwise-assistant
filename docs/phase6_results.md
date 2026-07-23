@@ -58,6 +58,24 @@ Sweeping the threshold across this gap:
 | Statistical (median/MAD) | 88.2% | 100.0% | 0.94 | 15 | 2 | 0 |
 | IsolationForest | 15.2% | 100.0% | 0.26 | 15 | 84 | 0 |
 
+### Confusion matrices
+
+Transaction-level population: 1600 real transactions (negatives) + 15 injected anomalies (positives) = 1615 total.
+
+**Statistical (median/MAD), threshold 5.0**
+
+| | Predicted anomaly | Predicted normal |
+|---|---|---|
+| **Actual anomaly** | TP = 15 | FN = 0 |
+| **Actual normal** | FP = 2 | TN = 1598 |
+
+**IsolationForest**
+
+| | Predicted anomaly | Predicted normal |
+|---|---|---|
+| **Actual anomaly** | TP = 15 | FN = 0 |
+| **Actual normal** | FP = 84 | TN = 1516 |
+
 ### Remaining false positives (statistical method) -- root-caused
 
 | Category | Merchant key | Amount | z | Baseline median | Baseline MAD | Baseline n |
@@ -72,6 +90,13 @@ Both remaining false positives are the same under-sampled merchant (Comcast, n=7
 | Precision | Recall | F1 | TP | FP | FN |
 |---|---|---|---|---|---|
 | 88.9% | 100.0% | 0.94 | 8 | 1 | 0 |
+
+**Confusion matrix** (256 real (category, month) pairs as negatives + 8 injected as positives = 264 total)
+
+| | Predicted anomaly | Predicted normal |
+|---|---|---|
+| **Actual anomaly** | TP = 8 | FN = 0 |
+| **Actual normal** | FP = 1 | TN = 255 |
 
 ## 5. Known limitation, measured: seasonal false positives
 

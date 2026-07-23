@@ -1,0 +1,33 @@
+# Secrets — never commit
+.env
+*.pem
+
+# Virtual environment
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Data artifacts that are generated, not source
+data/processed/*.db
+data/processed/*.sqlite
+
+# API response cache/fixtures are COMMITTED intentionally (tests/fixtures/)
+# so tests can run without live API calls. Do not ignore them.
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Logs
+logs/
+*.log

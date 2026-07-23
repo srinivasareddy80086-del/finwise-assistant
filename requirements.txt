@@ -1,0 +1,4 @@
+# Base tooling (Phase 1). Component dependencies are added in the phase that needs them,
+# so the environment stays minimal and installs stay fast.
+python-dotenv>=1.0
+pytest>=8.0

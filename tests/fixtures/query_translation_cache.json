@@ -72,6 +72,13 @@
     "refusal_reason": "",
     "sql": "SELECT COUNT(*) FROM transactions WHERE account = 'credit_card_8823' AND date >= '2024-01-01' AND date <= '2024-12-31';"
   },
+  "How much did I spend on Dining & Coffee during Halloween week 2024?": {
+    "alternative_data_offer": "",
+    "answerable": true,
+    "interpreted_summary": "Total spend in the Dining & Coffee category from 2024-10-25 to 2024-10-31 (interpreting 'Halloween week 2024' as the week ending on October 31, 2024).",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date BETWEEN '2024-10-25' AND '2024-10-31'"
+  },
   "How much did I spend on Dining & Coffee in 2023?": {
     "answerable": true,
     "interpreted_summary": "Total spend in the Dining & Coffee category from 2023-01-01 to 2023-12-31.",
@@ -271,6 +278,13 @@
     "refusal_reason": "",
     "sql": "SELECT AVG(-amount) FROM transactions WHERE category = 'Transport' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31';"
   },
+  "What was my median Shopping transaction in 2024?": {
+    "alternative_data_offer": "",
+    "answerable": true,
+    "interpreted_summary": "Median per-transaction spend magnitude for expense transactions in the Shopping category from 2024-01-01 to 2024-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT AVG(amt) AS median_shopping FROM (SELECT -amount AS amt FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31' ORDER BY -amount LIMIT 2 - (SELECT COUNT(*) FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31') % 2 OFFSET (SELECT (COUNT(*) - 1) / 2 FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31'))"
+  },
   "What was my total Health & Fitness spend in 2023?": {
     "answerable": true,
     "interpreted_summary": "Total spend (sum of absolute value of expenses) in the Health & Fitness category from 2023-01-01 to 2023-12-31.",
@@ -319,6 +333,13 @@
     "interpreted_summary": "Average expense amount (absolute value) per transaction in the Groceries category across all dates in the transaction history.",
     "refusal_reason": "",
     "sql": "SELECT AVG(-amount) AS average_grocery_transaction FROM transactions WHERE category = 'Groceries' AND amount < 0"
+  },
+  "What's my single largest Entertainment purchase in 2023?": {
+    "alternative_data_offer": "",
+    "answerable": true,
+    "interpreted_summary": "The single largest expense in the Entertainment category (by spend magnitude) from 2023-01-01 to 2023-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT id, date, description, amount FROM transactions WHERE category = 'Entertainment' AND amount < 0 AND date BETWEEN '2023-01-01' AND '2023-12-31' ORDER BY amount ASC LIMIT 1;"
   },
   "What's the current price of Bitcoin?": {
     "answerable": false,

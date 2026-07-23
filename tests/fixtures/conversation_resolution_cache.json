@@ -9,6 +9,11 @@
     "resolution_type": "standalone",
     "resolved_question": "How many transactions do I have on my credit card account in 2024?"
   },
+  "(no prior turns -- this is the first message)\n---\nHow much did I spend on Dining & Coffee during Halloween week 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Dining & Coffee during Halloween week 2024?"
+  },
   "(no prior turns -- this is the first message)\n---\nHow much did I spend on Dining & Coffee in 2023?": {
     "clarification_needed": "",
     "resolution_type": "standalone",
@@ -49,6 +54,11 @@
     "resolution_type": "standalone",
     "resolved_question": "Should I set a budget for dining out?"
   },
+  "(no prior turns -- this is the first message)\n---\nWhat about February?": {
+    "clarification_needed": "What would you like to know about February -- for example, your spending, income, or a specific category?",
+    "resolution_type": "ambiguous",
+    "resolved_question": ""
+  },
   "(no prior turns -- this is the first message)\n---\nWhat are my top 3 categories by total spend in 2024?": {
     "clarification_needed": "",
     "resolution_type": "standalone",
@@ -63,6 +73,11 @@
     "clarification_needed": "",
     "resolution_type": "standalone",
     "resolved_question": "What was my average Rent/Housing transaction amount in January 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my median Shopping transaction in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my median Shopping transaction in 2024?"
   },
   "(no prior turns -- this is the first message)\n---\nWhat was my total Health & Fitness spend in 2023?": {
     "clarification_needed": "",
@@ -79,10 +94,40 @@
     "resolution_type": "standalone",
     "resolved_question": "What was my total income in 2023?"
   },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total spend on a very specific unlikely question X": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total spend on a very specific unlikely question X"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total spend on garden gnomes in Q7 of 1823?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total spend on garden gnomes in Q7 of 1823?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total spend on garden gnomes in Q7?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total spend on garden gnomes in Q7?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total spend on invisible unicorns?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total spend on invisible unicorns?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total spend on moon rocks circa never?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total spend on moon rocks circa never?"
+  },
   "(no prior turns -- this is the first message)\n---\nWhat's a reasonable amount to spend on groceries?": {
     "clarification_needed": "",
     "resolution_type": "standalone",
     "resolved_question": "What's a reasonable amount to spend on groceries?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat's my single largest Entertainment purchase in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What's my single largest Entertainment purchase in 2023?"
   },
   "(no prior turns -- this is the first message)\n---\ncan I retire in 15 years": {
     "clarification_needed": "",

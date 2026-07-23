@@ -1,0 +1,1725 @@
+id,true_category,true_merchant,is_duplicate_of,is_degraded
+1533,Shopping,Best Buy,,1
+811,Dining & Coffee,Chipotle,,0
+589,Dining & Coffee,Local Diner,,0
+20,Dining & Coffee,Starbucks,,0
+343,Travel,Marriott,,0
+433,Groceries,Safeway,,0
+59,Health & Fitness,Anytime Fitness,,0
+1011,Transport,Shell,,0
+1556,Other,Venmo,,0
+626,Health & Fitness,CVS Pharmacy,,0
+1139,Dining & Coffee,Local Diner,,0
+1437,Transport,Shell,,0
+704,Health & Fitness,CVS Pharmacy,,0
+529,Transport,Lyft,,0
+851,Investment,Dividend Payout,,0
+1501,Dining & Coffee,Local Diner,,0
+295,Dining & Coffee,Local Diner,,0
+273,Income,Employer Payroll,,0
+898,Shopping,Best Buy,,0
+1104,Shopping,Best Buy,,0
+1588,Transport,Shell,,0
+1531,Shopping,Best Buy,,0
+435,Groceries,Whole Foods,,0
+1176,Shopping,Amazon,,0
+782,Investment,Dividend Payout,,0
+267,Travel,Marriott,,0
+151,Groceries,Whole Foods,,0
+1532,Shopping,Amazon,,0
+660,Dining & Coffee,Chipotle,,0
+999,Dining & Coffee,Chipotle,,0
+839,Health & Fitness,Urgent Care,,0
+82,Groceries,Trader Joes,,1
+155,Groceries,Whole Foods,,0
+315,Transport,Lyft,,0
+393,Transport,Transit,,1
+1088,Transport,Uber,,0
+1314,Shopping,Target,,0
+291,Groceries,Safeway,,0
+715,Groceries,Trader Joes,,0
+482,Entertainment,Steam,,0
+211,Investment,Fidelity Contribution,,0
+982,Income,Employer Payroll,,0
+535,Transport,Uber,,0
+457,Transport,Lyft,,0
+1350,Dining & Coffee,Local Diner,,0
+237,Dining & Coffee,Local Diner,,0
+1674,Shopping,Amazon,,0
+68,Other,Wire Fee,,0
+1130,Groceries,Trader Joes,,0
+134,Health & Fitness,Urgent Care,,0
+852,Investment,Fidelity Contribution,,0
+319,Transport,Lyft,,0
+1246,Shopping,Target,,0
+105,Transport,Transit,,0
+64,Income,Employer Payroll,,0
+1308,Shopping,Amazon,,0
+875,Dining & Coffee,DoorDash,,0
+781,Investment,Fidelity Contribution,,0
+445,Dining & Coffee,Starbucks,,0
+62,Subscriptions,Spotify,,0
+649,Groceries,Whole Foods,,0
+66,Investment,Fidelity Contribution,,0
+431,Groceries,Trader Joes,,0
+400,Shopping,Amazon,,0
+962,Shopping,Target,,0
+1132,Groceries,Trader Joes,,0
+1137,Groceries,Whole Foods,,0
+1601,Shopping,Amazon,,0
+623,Entertainment,Ticketmaster,,0
+1594,Utilities,Seattle City Light,,0
+1169,Utilities,Comcast,,0
+221,Groceries,Safeway,,0
+314,Transport,Transit,,0
+509,Groceries,Whole Foods,,0
+425,Other,ATM,,0
+580,Dining & Coffee,Chipotle,,0
+1669,Utilities,Seattle City Light,,0
+1272,Groceries,Safeway,,0
+1146,Dining & Coffee,Chipotle,,0
+864,Groceries,Whole Foods,,0
+564,Income,Employer Payroll,,0
+53,Shopping,Best Buy,,0
+1288,Dining & Coffee,Local Diner,,0
+1549,Subscriptions,Spotify,,0
+177,Dining & Coffee,Local Diner,,0
+1126,Other,Check,,0
+96,Dining & Coffee,Chipotle,,0
+1334,Other,Wire Fee,,0
+245,Transport,Shell,,0
+1189,Travel,Marriott,,0
+729,Dining & Coffee,Chipotle,,0
+1368,Transport,Uber,,0
+1271,Groceries,Whole Foods,,0
+1064,Groceries,Safeway,,0
+1247,Shopping,Amazon,,0
+374,Dining & Coffee,Local Diner,,0
+688,Shopping,Amazon,,0
+621,Shopping,Amazon,,0
+1207,Groceries,Whole Foods,,0
+605,Transport,Uber,,0
+1118,Travel,Airbnb,,0
+1254,Health & Fitness,CVS Pharmacy,,0
+807,Dining & Coffee,Chipotle,,0
+790,Groceries,Whole Foods,,0
+1177,Shopping,Best Buy,,0
+959,Utilities,Water/Sewer,,0
+793,Groceries,Trader Joes,,0
+371,Dining & Coffee,Chipotle,,0
+972,Health & Fitness,Urgent Care,,0
+1282,Dining & Coffee,Local Diner,,0
+1135,Groceries,Safeway,,0
+886,Transport,Shell,,0
+231,Dining & Coffee,Starbucks,,0
+131,Health & Fitness,CVS Pharmacy,,0
+307,Dining & Coffee,Local Diner,,0
+180,Transport,Transit,,0
+579,Groceries,Safeway,,0
+860,Groceries,Safeway,,1
+878,Dining & Coffee,Chipotle,,0
+1574,Dining & Coffee,Starbucks,,0
+1110,Entertainment,Steam,,0
+667,Dining & Coffee,DoorDash,,0
+1702,Dining & Coffee,Starbucks,1006,0
+119,Shopping,Best Buy,,0
+1283,Dining & Coffee,Starbucks,,0
+1682,Entertainment,Steam,,0
+168,Dining & Coffee,Starbucks,,0
+1080,Dining & Coffee,Starbucks,,0
+1006,Dining & Coffee,Starbucks,,0
+1077,Dining & Coffee,DoorDash,,0
+325,Shopping,Best Buy,,0
+513,Groceries,Safeway,,0
+83,Groceries,Trader Joes,,0
+1090,Transport,Lyft,,0
+1463,Entertainment,AMC Theatres,,0
+7,Groceries,Whole Foods,,0
+1480,Other,Wire Fee,,0
+818,Transport,Shell,,0
+1710,Dining & Coffee,Local Diner,581,0
+140,Income,Employer Payroll,,0
+1412,Groceries,Safeway,,0
+861,Groceries,Whole Foods,,0
+1237,Utilities,Seattle City Light,,0
+505,Groceries,Whole Foods,,0
+127,Entertainment,AMC Theatres,,0
+1375,Shopping,Amazon,,0
+1389,Health & Fitness,Urgent Care,,0
+863,Groceries,Trader Joes,,0
+194,Shopping,Amazon,,0
+63,Subscriptions,Netflix,,0
+1616,Health & Fitness,Anytime Fitness,,0
+1216,Dining & Coffee,Chipotle,,0
+516,Dining & Coffee,Local Diner,,0
+1235,Utilities,Comcast,,0
+1550,Subscriptions,Spotify,,0
+693,Shopping,Amazon,,0
+159,Dining & Coffee,DoorDash,,0
+539,Utilities,Seattle City Light,,0
+1305,Rent/Housing,Landlord LLC,,0
+95,Dining & Coffee,Local Diner,,0
+1148,Dining & Coffee,DoorDash,,0
+632,Subscriptions,Spotify,,0
+581,Dining & Coffee,Local Diner,,0
+1580,Dining & Coffee,Local Diner,,0
+800,Dining & Coffee,DoorDash,,0
+696,Entertainment,AMC Theatres,,0
+1333,Investment,Dividend Payout,,0
+381,Dining & Coffee,Local Diner,,0
+1042,Entertainment,Ticketmaster,,0
+1034,Shopping,Best Buy,,0
+403,Shopping,Target,,0
+351,Investment,Fidelity Contribution,,0
+1386,Entertainment,Steam,,0
+452,Dining & Coffee,Chipotle,,0
+921,Groceries,Safeway,,0
+75,Groceries,Safeway,,0
+650,Groceries,Safeway,,0
+1692,Subscriptions,Spotify,,0
+1103,Shopping,Amazon,,0
+1117,Travel,Airbnb,,0
+1576,Dining & Coffee,Chipotle,,0
+848,Subscriptions,Netflix,,0
+1707,Dining & Coffee,DoorDash,872,0
+1114,Health & Fitness,Anytime Fitness,,0
+1081,Dining & Coffee,Starbucks,,0
+272,Income,Employer Payroll,,0
+1478,Other,Wire Fee,,0
+270,Subscriptions,Netflix,,0
+1620,Subscriptions,Netflix,,0
+1637,Groceries,Trader Joes,,0
+392,Transport,Lyft,,0
+1490,Groceries,Trader Joes,,0
+47,Shopping,Best Buy,,0
+1160,Transport,Transit,,0
+515,Dining & Coffee,Chipotle,,0
+284,Groceries,Whole Foods,,0
+1329,Subscriptions,iCloud,,0
+450,Dining & Coffee,Local Diner,,0
+902,Shopping,Best Buy,,0
+601,Transport,Transit,,0
+1108,Entertainment,AMC Theatres,,0
+1414,Groceries,Trader Joes,,0
+911,Health & Fitness,Urgent Care,,0
+1073,Dining & Coffee,Chipotle,,0
+1143,Dining & Coffee,Starbucks,,0
+455,Transport,Transit,,0
+671,Transport,Uber,,0
+572,Groceries,Safeway,,0
+753,Utilities,Seattle City Light,,0
+614,Shopping,Target,,0
+917,Income,Employer Payroll,,0
+1008,Dining & Coffee,Chipotle,,0
+1144,Dining & Coffee,DoorDash,,0
+1529,Utilities,Seattle City Light,,0
+415,Health & Fitness,Urgent Care,,0
+1252,Entertainment,Steam,,0
+1426,Dining & Coffee,Starbucks,,0
+1342,Groceries,Trader Joes,,0
+577,Groceries,Whole Foods,,0
+1651,Dining & Coffee,Local Diner,,0
+653,Dining & Coffee,Local Diner,,0
+802,Dining & Coffee,Chipotle,,0
+165,Dining & Coffee,Local Diner,,0
+385,Transport,Transit,,0
+1211,Groceries,Safeway,,0
+1623,Income,Employer Payroll,,0
+324,Rent/Housing,Landlord LLC,,0
+1152,Dining & Coffee,Local Diner,,0
+725,Dining & Coffee,Local Diner,,0
+389,Transport,Uber,,0
+698,Entertainment,AMC Theatres,,0
+512,Groceries,Whole Foods,,0
+190,Rent/Housing,Landlord LLC,,0
+1163,Transport,Lyft,,0
+1589,Transport,Shell,,0
+1109,Entertainment,AMC Theatres,,0
+1377,Shopping,Amazon,,1
+1052,Income,Employer Payroll,,1
+1711,Entertainment,Steam,259,0
+2,Groceries,Safeway,,0
+992,Groceries,Trader Joes,,0
+762,Shopping,Target,,0
+1383,Entertainment,Ticketmaster,,0
+1147,Dining & Coffee,Starbucks,,0
+575,Groceries,Trader Joes,,0
+1070,Groceries,Trader Joes,,0
+1035,Shopping,Best Buy,,0
+1655,Dining & Coffee,Starbucks,,0
+331,Shopping,Target,,0
+1473,Subscriptions,iCloud,,0
+297,Dining & Coffee,DoorDash,,0
+1157,Transport,Shell,,0
+724,Groceries,Trader Joes,,0
+1095,Utilities,Seattle City Light,,0
+1689,Travel,Airbnb,,0
+628,Health & Fitness,CVS Pharmacy,,1
+954,Transport,Lyft,,0
+629,Travel,Marriott,,0
+1290,Dining & Coffee,Local Diner,,0
+98,Dining & Coffee,Local Diner,,0
+222,Groceries,Safeway,,0
+330,Shopping,Target,,0
+1158,Transport,Uber,,0
+600,Transport,Shell,,0
+422,Income,Employer Payroll,,0
+1538,Shopping,Target,,0
+1446,Transport,Lyft,,0
+1091,Transport,Transit,,0
+625,Health & Fitness,Anytime Fitness,,0
+1493,Groceries,Trader Joes,,0
+1513,Transport,Transit,,0
+638,Other,Check,,0
+1581,Dining & Coffee,DoorDash,,0
+1671,Shopping,Target,,0
+464,Transport,Uber,,0
+662,Dining & Coffee,DoorDash,,0
+562,Subscriptions,Netflix,,0
+1703,Dining & Coffee,DoorDash,803,0
+899,Shopping,Amazon,,0
+1227,Transport,Transit,,0
+379,Dining & Coffee,Chipotle,,0
+1298,Transport,Transit,,0
+929,Groceries,Safeway,,0
+985,Other,Check,,0
+485,Entertainment,Steam,,0
+1201,Other,ATM,,0
+149,Groceries,Trader Joes,,0
+942,Dining & Coffee,Starbucks,,0
+1140,Dining & Coffee,Local Diner,,0
+3,Groceries,Trader Joes,,0
+1583,Transport,Uber,,0
+1145,Dining & Coffee,Starbucks,,0
+606,Transport,Shell,,0
+1559,Groceries,Safeway,,0
+346,Subscriptions,Spotify,,0
+511,Groceries,Trader Joes,,0
+1578,Dining & Coffee,Starbucks,,0
+69,Other,Venmo,,0
+375,Dining & Coffee,Starbucks,,0
+288,Groceries,Safeway,,0
+1602,Shopping,Best Buy,,0
+475,Shopping,Target,,0
+948,Transport,Lyft,,0
+1332,Investment,Fidelity Contribution,,0
+1069,Groceries,Whole Foods,,0
+1515,Transport,Transit,,0
+922,Groceries,Trader Joes,,0
+1677,Shopping,Best Buy,,0
+681,Utilities,Comcast,,0
+126,Entertainment,AMC Theatres,,0
+1154,Dining & Coffee,Chipotle,,0
+1165,Transport,Lyft,,0
+150,Groceries,Safeway,,0
+907,Health & Fitness,Urgent Care,,0
+1083,Dining & Coffee,Starbucks,,0
+1720,Dining & Coffee,Local Diner,18,0
+734,Dining & Coffee,Chipotle,,0
+540,Utilities,Seattle City Light,,0
+184,Transport,Shell,,0
+1072,Dining & Coffee,Local Diner,,0
+1221,Dining & Coffee,Local Diner,,0
+1232,Transport,Uber,,0
+989,Groceries,Trader Joes,,0
+754,Utilities,Comcast,,0
+1536,Shopping,Target,,0
+242,Transport,Uber,,0
+971,Health & Fitness,Urgent Care,,0
+108,Transport,Transit,,0
+813,Dining & Coffee,Chipotle,,0
+1654,Dining & Coffee,DoorDash,,0
+1218,Dining & Coffee,Local Diner,,0
+1384,Entertainment,Ticketmaster,,0
+533,Transport,Lyft,,0
+67,Investment,Fidelity Contribution,,0
+596,Transport,Shell,,0
+1093,Transport,Lyft,,0
+417,Travel,Alaska Airlines,,0
+229,Dining & Coffee,Local Diner,,0
+876,Dining & Coffee,Chipotle,,0
+1522,Transport,Shell,,0
+460,Transport,Shell,,0
+116,Utilities,Comcast,,0
+1321,Health & Fitness,Anytime Fitness,,0
+1166,Transport,Shell,,0
+26,Dining & Coffee,DoorDash,,0
+608,Utilities,Comcast,,0
+1441,Transport,Transit,,0
+1026,Utilities,Comcast,,0
+772,Health & Fitness,Urgent Care,,0
+691,Shopping,Best Buy,,0
+1024,Transport,Uber,,0
+931,Dining & Coffee,Starbucks,,0
+378,Dining & Coffee,Starbucks,,0
+1000,Dining & Coffee,Starbucks,,0
+707,Subscriptions,Spotify,,0
+675,Transport,Shell,,0
+833,Shopping,Best Buy,,0
+1440,Transport,Uber,,0
+1327,Subscriptions,Spotify,,0
+682,Utilities,Comcast,,0
+593,Dining & Coffee,Local Diner,,0
+642,Groceries,Safeway,,0
+264,Health & Fitness,Urgent Care,,0
+293,Groceries,Whole Foods,,0
+1433,Dining & Coffee,DoorDash,,0
+408,Shopping,Best Buy,,0
+1704,Groceries,Safeway,789,0
+73,Groceries,Safeway,,0
+1187,Health & Fitness,Urgent Care,,0
+60,Health & Fitness,Anytime Fitness,,0
+1190,Travel,Marriott,,0
+680,Transport,Uber,,0
+1586,Transport,Transit,,0
+438,Groceries,Trader Joes,,0
+426,Other,Wire Fee,,0
+1054,Investment,Dividend Payout,,0
+1048,Travel,Marriott,,0
+276,Other,Venmo,,0
+881,Dining & Coffee,Chipotle,,0
+1439,Transport,Uber,,0
+834,Shopping,Best Buy,,0
+1030,Shopping,Amazon,,0
+1324,Health & Fitness,Anytime Fitness,,0
+244,Transport,Uber,,0
+138,Subscriptions,Spotify,,0
+1598,Shopping,Best Buy,,0
+238,Transport,Transit,,0
+874,Dining & Coffee,Local Diner,,0
+726,Dining & Coffee,Local Diner,,0
+1,Groceries,Trader Joes,,0
+137,Subscriptions,Netflix,,0
+939,Dining & Coffee,Local Diner,,0
+1063,Groceries,Trader Joes,,0
+1214,Dining & Coffee,Chipotle,,0
+1120,Subscriptions,iCloud,,0
+1275,Groceries,Trader Joes,,0
+563,Income,Employer Payroll,,0
+1543,Entertainment,Steam,,0
+1255,Health & Fitness,Urgent Care,,0
+1180,Entertainment,Steam,,0
+804,Dining & Coffee,Starbucks,,0
+1256,Health & Fitness,Anytime Fitness,,0
+825,Utilities,Comcast,,0
+1448,Utilities,Water/Sewer,,0
+1359,Dining & Coffee,Local Diner,,0
+919,Other,Wire Fee,,0
+501,Groceries,Safeway,,0
+527,Dining & Coffee,Local Diner,,0
+883,Dining & Coffee,Starbucks,,0
+1411,Groceries,Whole Foods,,0
+743,Dining & Coffee,Starbucks,,0
+366,Groceries,Trader Joes,,0
+1562,Groceries,Whole Foods,,0
+647,Groceries,Safeway,,0
+89,Dining & Coffee,Chipotle,,0
+263,Health & Fitness,Anytime Fitness,,0
+1573,Dining & Coffee,Starbucks,,0
+268,Travel,Alaska Airlines,,0
+1263,Income,Employer Payroll,,0
+110,Transport,Shell,,0
+1459,Shopping,Best Buy,,0
+1624,Investment,Fidelity Contribution,,0
+448,Dining & Coffee,DoorDash,,0
+348,Income,Employer Payroll,,0
+1445,Transport,Lyft,,0
+1001,Dining & Coffee,DoorDash,,0
+200,Health & Fitness,Anytime Fitness,,0
+1709,Groceries,Whole Foods,1131,0
+1025,Utilities,Seattle City Light,,0
+677,Transport,Uber,,0
+148,Groceries,Whole Foods,,0
+15,Dining & Coffee,Local Diner,,1
+1244,Shopping,Amazon,,0
+217,Groceries,Whole Foods,,0
+329,Shopping,Amazon,,0
+1277,Groceries,Whole Foods,,0
+1326,Travel,Alaska Airlines,,0
+1684,Health & Fitness,Urgent Care,,0
+1619,Subscriptions,iCloud,,0
+179,Transport,Transit,,0
+963,Shopping,Amazon,,0
+797,Dining & Coffee,Starbucks,,0
+1460,Shopping,Target,,0
+440,Groceries,Safeway,,0
+975,Travel,Airbnb,,0
+106,Transport,Shell,,0
+23,Dining & Coffee,Local Diner,,0
+197,Entertainment,Steam,,0
+1309,Shopping,Target,,0
+46,Shopping,Amazon,,0
+1311,Shopping,Best Buy,,0
+1362,Transport,Transit,,0
+1257,Health & Fitness,Urgent Care,,0
+1274,Groceries,Whole Foods,,0
+470,Rent/Housing,Landlord LLC,,0
+446,Dining & Coffee,DoorDash,,0
+1352,Dining & Coffee,Chipotle,,0
+246,Utilities,Water/Sewer,,0
+1435,Dining & Coffee,DoorDash,,0
+1286,Dining & Coffee,DoorDash,,0
+421,Income,Employer Payroll,,0
+474,Shopping,Target,,0
+1663,Transport,Shell,,0
+35,Transport,Transit,,0
+1036,Shopping,Target,,0
+123,Shopping,Target,,0
+906,Entertainment,Ticketmaster,,0
+1606,Shopping,Best Buy,,0
+349,Income,Employer Payroll,,0
+1067,Groceries,Whole Foods,,0
+191,Shopping,Amazon,,0
+1269,Other,Wire Fee,,0
+1372,Utilities,Comcast,,0
+663,Dining & Coffee,Starbucks,,0
+821,Transport,Transit,,0
+1179,Entertainment,Steam,,0
+1150,Dining & Coffee,Chipotle,,0
+873,Dining & Coffee,Chipotle,,0
+1014,Transport,Shell,,0
+986,Groceries,Safeway,,0
+1010,Dining & Coffee,Chipotle,,0
+1506,Dining & Coffee,Chipotle,,1
+775,Travel,Alaska Airlines,,0
+40,Transport,Shell,,0
+915,Subscriptions,iCloud,,0
+1241,Shopping,Target,,0
+1647,Dining & Coffee,Starbucks,,0
+496,Investment,Fidelity Contribution,,0
+278,Other,ATM,,0
+569,Groceries,Trader Joes,,0
+157,Groceries,Safeway,,0
+1085,Transport,Transit,,0
+1523,Transport,Uber,,0
+294,Groceries,Trader Joes,,0
+1337,Groceries,Safeway,,0
+182,Transport,Uber,,0
+419,Subscriptions,iCloud,,0
+526,Dining & Coffee,Local Diner,,1
+1646,Dining & Coffee,Local Diner,,0
+597,Transport,Lyft,,0
+619,Shopping,Best Buy,,0
+365,Groceries,Safeway,,0
+656,Dining & Coffee,Local Diner,,0
+113,Utilities,Seattle City Light,,0
+935,Dining & Coffee,Chipotle,,0
+1345,Groceries,Safeway,,0
+1188,Travel,Airbnb,,0
+383,Dining & Coffee,Starbucks,,0
+774,Travel,Marriott,,0
+1134,Groceries,Safeway,,0
+1239,Rent/Housing,Landlord LLC,,0
+5,Groceries,Trader Joes,,0
+812,Dining & Coffee,Starbucks,,0
+287,Groceries,Whole Foods,,0
+29,Dining & Coffee,Chipotle,,0
+1575,Dining & Coffee,Chipotle,,0
+984,Other,Wire Fee,,0
+103,Dining & Coffee,Chipotle,,0
+517,Dining & Coffee,Chipotle,,0
+442,Dining & Coffee,Chipotle,,0
+785,Other,Venmo,,0
+1554,Other,ATM,,0
+958,Utilities,Water/Sewer,,0
+1548,Subscriptions,iCloud,,0
+1405,Other,Venmo,,0
+1019,Transport,Shell,,0
+1693,Subscriptions,Spotify,,0
+994,Groceries,Trader Joes,,0
+444,Dining & Coffee,Local Diner,,0
+1417,Dining & Coffee,Chipotle,,0
+1249,Shopping,Amazon,,0
+531,Transport,Uber,,0
+1348,Dining & Coffee,Starbucks,,0
+24,Dining & Coffee,DoorDash,,0
+555,Health & Fitness,Anytime Fitness,,0
+1676,Shopping,Amazon,,0
+51,Shopping,Target,,0
+207,Subscriptions,Netflix,,0
+784,Other,ATM,,0
+1565,Groceries,Safeway,,0
+951,Transport,Shell,,0
+481,Shopping,Amazon,,0
+1706,Dining & Coffee,Chipotle,728,0
+1185,Health & Fitness,Anytime Fitness,,0
+332,Shopping,Amazon,,0
+570,Groceries,Safeway,,0
+592,Dining & Coffee,Chipotle,,0
+552,Health & Fitness,Urgent Care,,1
+1723,Dining & Coffee,Starbucks,378,0
+1379,Shopping,Amazon,,0
+394,Transport,Lyft,,0
+58,Health & Fitness,Urgent Care,,0
+220,Groceries,Trader Joes,,0
+1579,Dining & Coffee,Local Diner,,0
+432,Groceries,Trader Joes,,0
+991,Groceries,Whole Foods,,0
+298,Dining & Coffee,Local Diner,,0
+1097,Utilities,Seattle City Light,,0
+1415,Groceries,Safeway,,0
+31,Dining & Coffee,Local Diner,,0
+1686,Health & Fitness,Anytime Fitness,,0
+1194,Income,Employer Payroll,,0
+1511,Dining & Coffee,Starbucks,,0
+1628,Other,ATM,,0
+376,Dining & Coffee,Chipotle,,0
+248,Utilities,Water/Sewer,,0
+99,Dining & Coffee,Starbucks,,0
+685,Rent/Housing,Landlord LLC,,0
+710,Investment,Dividend Payout,,0
+1569,Dining & Coffee,Local Diner,,0
+868,Dining & Coffee,DoorDash,,0
+720,Groceries,Safeway,,0
+1551,Income,Employer Payroll,,0
+757,Shopping,Amazon,,0
+1365,Transport,Uber,,0
+395,Transport,Lyft,,1
+1266,Other,Wire Fee,,0
+1320,Entertainment,Steam,,0
+1472,Subscriptions,iCloud,,0
+386,Transport,Shell,,0
+252,Shopping,Best Buy,,0
+554,Health & Fitness,Urgent Care,,0
+39,Transport,Uber,,0
+1447,Utilities,Comcast,,0
+889,Transport,Shell,,0
+1226,Transport,Transit,,0
+808,Dining & Coffee,Starbucks,,0
+1489,Groceries,Trader Joes,,0
+676,Transport,Lyft,,0
+689,Shopping,Amazon,,0
+755,Utilities,Comcast,,0
+1613,Health & Fitness,Urgent Care,,0
+1486,Groceries,Trader Joes,,0
+282,Groceries,Trader Joes,,0
+258,Entertainment,Steam,,0
+1038,Shopping,Target,,0
+1354,Dining & Coffee,Local Diner,,0
+454,Transport,Lyft,,0
+1367,Transport,Uber,,0
+1355,Dining & Coffee,Starbucks,,0
+172,Dining & Coffee,DoorDash,,1
+1238,Utilities,Water/Sewer,,1
+585,Dining & Coffee,Starbucks,,0
+1631,Groceries,Safeway,,0
+708,Income,Employer Payroll,,0
+969,Entertainment,Steam,,0
+1111,Health & Fitness,Anytime Fitness,,0
+1596,Rent/Housing,Landlord LLC,,0
+750,Transport,Transit,,0
+1193,Subscriptions,iCloud,,0
+1719,Transport,Shell,891,0
+367,Groceries,Trader Joes,,0
+826,Utilities,Water/Sewer,,0
+944,Dining & Coffee,Local Diner,,0
+504,Groceries,Safeway,,0
+443,Dining & Coffee,Starbucks,,0
+1356,Dining & Coffee,Chipotle,,0
+855,Other,ATM,,0
+918,Investment,Dividend Payout,,0
+933,Dining & Coffee,Chipotle,,0
+1482,Other,Venmo,,0
+926,Groceries,Whole Foods,,0
+981,Income,Employer Payroll,,0
+1319,Entertainment,AMC Theatres,,0
+748,Transport,Uber,,0
+1003,Dining & Coffee,DoorDash,,0
+1312,Shopping,Amazon,,0
+133,Health & Fitness,Anytime Fitness,,0
+281,Groceries,Trader Joes,,0
+683,Utilities,Water/Sewer,,0
+1195,Income,Employer Payroll,,0
+844,Travel,Marriott,,0
+1215,Dining & Coffee,Chipotle,,0
+946,Dining & Coffee,DoorDash,,0
+783,Other,Check,,0
+1292,Dining & Coffee,Starbucks,,0
+1509,Dining & Coffee,Chipotle,,0
+856,Groceries,Trader Joes,,0
+806,Dining & Coffee,Chipotle,,0
+1502,Dining & Coffee,DoorDash,,0
+571,Groceries,Trader Joes,,0
+1404,Other,Wire Fee,,0
+1568,Dining & Coffee,DoorDash,,0
+280,Other,Check,,0
+542,Shopping,Best Buy,,0
+722,Groceries,Trader Joes,,0
+1289,Dining & Coffee,DoorDash,,0
+900,Shopping,Best Buy,,0
+778,Subscriptions,Spotify,,0
+582,Dining & Coffee,Starbucks,,0
+495,Income,Employer Payroll,,0
+1224,Dining & Coffee,Chipotle,,0
+353,Other,Wire Fee,,0
+74,Groceries,Whole Foods,,0
+1028,Utilities,Seattle City Light,,0
+1597,Shopping,Amazon,,0
+869,Dining & Coffee,Local Diner,,0
+615,Shopping,Best Buy,,0
+1102,Shopping,Target,,0
+1625,Investment,Fidelity Contribution,,0
+1474,Subscriptions,Spotify,,0
+830,Shopping,Target,,0
+966,Shopping,Best Buy,,0
+1419,Dining & Coffee,DoorDash,,0
+829,Shopping,Amazon,,0
+1229,Transport,Shell,,0
+1485,Groceries,Trader Joes,,0
+953,Transport,Transit,,0
+1056,Other,Check,,0
+1712,Groceries,Trader Joes,922,0
+661,Dining & Coffee,Local Diner,,0
+463,Transport,Shell,,0
+102,Dining & Coffee,Local Diner,,0
+897,Rent/Housing,Landlord LLC,,0
+1170,Utilities,Water/Sewer,,0
+1656,Dining & Coffee,Starbucks,,0
+93,Dining & Coffee,Chipotle,,0
+718,Groceries,Safeway,,0
+1391,Health & Fitness,Anytime Fitness,,0
+1494,Groceries,Safeway,,0
+544,Shopping,Target,,1
+943,Dining & Coffee,Starbucks,,0
+1136,Groceries,Safeway,,0
+187,Utilities,Comcast,,0
+1347,Dining & Coffee,Chipotle,,0
+1653,Dining & Coffee,Local Diner,,0
+1002,Dining & Coffee,DoorDash,,0
+80,Groceries,Safeway,,0
+1642,Groceries,Whole Foods,,0
+633,Income,Employer Payroll,,0
+461,Transport,Shell,,0
+76,Groceries,Whole Foods,,0
+1652,Dining & Coffee,Local Diner,,0
+1585,Transport,Transit,,0
+1291,Dining & Coffee,Chipotle,,0
+1021,Transport,Uber,,0
+1443,Transport,Shell,,0
+1457,Shopping,Amazon,,1
+1593,Utilities,Seattle City Light,,0
+1466,Entertainment,AMC Theatres,,0
+1629,Other,Check,,0
+1101,Shopping,Target,,0
+736,Dining & Coffee,DoorDash,,0
+380,Dining & Coffee,Local Diner,,0
+214,Groceries,Whole Foods,,0
+1055,Investment,Fidelity Contribution,,0
+1672,Shopping,Best Buy,,0
+974,Health & Fitness,Anytime Fitness,,0
+1248,Shopping,Amazon,,0
+711,Other,Check,,0
+271,Subscriptions,iCloud,,0
+1683,Entertainment,Steam,,0
+1685,Health & Fitness,Anytime Fitness,,0
+983,Investment,Fidelity Contribution,,0
+870,Dining & Coffee,Local Diner,,0
+1393,Travel,Marriott,,0
+1175,Shopping,Amazon,,0
+1360,Transport,Transit,,0
+360,Groceries,Whole Foods,,0
+728,Dining & Coffee,Chipotle,,0
+1541,Entertainment,Ticketmaster,,0
+1204,Groceries,Trader Joes,,0
+1186,Health & Fitness,Anytime Fitness,,0
+55,Entertainment,Ticketmaster,,0
+1659,Transport,Uber,,0
+1358,Dining & Coffee,Local Diner,,0
+641,Groceries,Whole Foods,,0
+18,Dining & Coffee,Local Diner,,0
+730,Dining & Coffee,Starbucks,,0
+742,Dining & Coffee,Starbucks,,0
+1380,Shopping,Amazon,,0
+132,Health & Fitness,Anytime Fitness,,0
+1385,Entertainment,Ticketmaster,,0
+1285,Dining & Coffee,Chipotle,,0
+1608,Entertainment,AMC Theatres,,0
+820,Transport,Shell,,0
+1667,Utilities,Comcast,,0
+1122,Income,Employer Payroll,,0
+391,Transport,Shell,,0
+910,Health & Fitness,CVS Pharmacy,,0
+657,Dining & Coffee,DoorDash,,0
+87,Dining & Coffee,Starbucks,,0
+1681,Entertainment,AMC Theatres,,0
+142,Investment,Dividend Payout,,0
+767,Entertainment,AMC Theatres,,0
+1172,Shopping,Amazon,,0
+215,Groceries,Whole Foods,,0
+801,Dining & Coffee,DoorDash,,0
+185,Transport,Lyft,,0
+567,Other,ATM,,0
+1250,Shopping,Amazon,,0
+427,Other,Check,,0
+209,Income,Employer Payroll,,0
+770,Health & Fitness,CVS Pharmacy,,0
+1142,Dining & Coffee,Local Diner,,0
+672,Transport,Transit,,0
+135,Health & Fitness,Urgent Care,,0
+456,Transport,Transit,,0
+573,Groceries,Whole Foods,,0
+13,Groceries,Trader Joes,,0
+423,Investment,Fidelity Contribution,,0
+666,Dining & Coffee,Local Diner,,0
+1016,Transport,Shell,,0
+186,Transport,Uber,,0
+412,Entertainment,Steam,,0
+637,Other,Venmo,,0
+1173,Shopping,Amazon,,0
+1005,Dining & Coffee,Local Diner,,0
+622,Entertainment,Steam,,0
+1571,Dining & Coffee,Chipotle,,0
+1610,Entertainment,Steam,,0
+352,Other,Venmo,,0
+603,Transport,Shell,,0
+776,Subscriptions,iCloud,,0
+528,Transport,Uber,,0
+908,Health & Fitness,Anytime Fitness,,1
+1553,Investment,Fidelity Contribution,,0
+8,Groceries,Whole Foods,,0
+54,Entertainment,AMC Theatres,,0
+1577,Dining & Coffee,DoorDash,,0
+1307,Shopping,Target,,0
+1303,Utilities,Water/Sewer,,0
+233,Dining & Coffee,Local Diner,,0
+694,Entertainment,Ticketmaster,,0
+362,Groceries,Safeway,,0
+1410,Groceries,Trader Joes,,0
+1464,Entertainment,AMC Theatres,,0
+655,Dining & Coffee,Local Diner,,0
+243,Transport,Uber,,0
+1116,Travel,Airbnb,,0
+559,Travel,Alaska Airlines,,0
+259,Entertainment,Steam,,0
+413,Health & Fitness,Anytime Fitness,,0
+1497,Dining & Coffee,Starbucks,,0
+428,Other,ATM,,0
+716,Groceries,Safeway,,0
+717,Groceries,Trader Joes,,0
+684,Utilities,Seattle City Light,,0
+1436,Transport,Lyft,,0
+487,Entertainment,AMC Theatres,,0
+384,Transport,Uber,,0
+1398,Income,Employer Payroll,,0
+467,Utilities,Water/Sewer,,0
+204,Health & Fitness,CVS Pharmacy,,0
+1498,Dining & Coffee,Local Diner,,0
+843,Travel,Alaska Airlines,,0
+553,Health & Fitness,CVS Pharmacy,,0
+1293,Transport,Transit,,0
+1004,Dining & Coffee,Local Diner,,0
+1639,Groceries,Trader Joes,,0
+1015,Transport,Uber,,0
+1133,Groceries,Trader Joes,,0
+1297,Transport,Transit,,0
+941,Dining & Coffee,Starbucks,,0
+22,Dining & Coffee,DoorDash,,0
+1043,Entertainment,Ticketmaster,,0
+521,Dining & Coffee,Local Diner,,0
+1688,Health & Fitness,CVS Pharmacy,,0
+640,Groceries,Whole Foods,,0
+88,Dining & Coffee,Local Diner,,0
+500,Groceries,Whole Foods,,0
+599,Transport,Lyft,,0
+1617,Travel,Marriott,,0
+758,Shopping,Target,,0
+1420,Dining & Coffee,DoorDash,,0
+846,Subscriptions,Spotify,,0
+357,Groceries,Safeway,,0
+1495,Groceries,Safeway,,0
+1451,Shopping,Best Buy,,0
+686,Shopping,Amazon,,0
+1129,Groceries,Whole Foods,,0
+1668,Utilities,Water/Sewer,,0
+791,Groceries,Trader Joes,,0
+1409,Groceries,Safeway,,0
+97,Dining & Coffee,Local Diner,,0
+1499,Dining & Coffee,DoorDash,,0
+1640,Groceries,Whole Foods,,1
+1392,Health & Fitness,CVS Pharmacy,,0
+872,Dining & Coffee,DoorDash,,0
+968,Entertainment,AMC Theatres,,0
+659,Dining & Coffee,DoorDash,,0
+936,Dining & Coffee,Starbucks,,0
+679,Transport,Uber,,0
+306,Dining & Coffee,Local Diner,,0
+1604,Shopping,Target,,0
+1546,Health & Fitness,Anytime Fitness,,0
+903,Shopping,Target,,0
+201,Health & Fitness,CVS Pharmacy,,0
+631,Subscriptions,Netflix,,0
+566,Other,Wire Fee,,0
+210,Investment,Dividend Payout,,0
+399,Rent/Housing,Landlord LLC,,0
+940,Dining & Coffee,DoorDash,,0
+912,Health & Fitness,CVS Pharmacy,,0
+1618,Travel,Airbnb,,0
+1476,Income,Employer Payroll,,0
+341,Health & Fitness,Urgent Care,,0
+738,Dining & Coffee,Starbucks,,0
+502,Groceries,Whole Foods,,0
+478,Shopping,Best Buy,,0
+1388,Health & Fitness,Urgent Care,,0
+845,Travel,Airbnb,,0
+1330,Income,Employer Payroll,,0
+1453,Shopping,Amazon,,0
+405,Shopping,Amazon,,0
+1519,Transport,Shell,,0
+469,Utilities,Seattle City Light,,0
+1408,Groceries,Whole Foods,,0
+1687,Health & Fitness,Anytime Fitness,,0
+733,Dining & Coffee,Starbucks,,0
+112,Transport,Transit,,0
+854,Other,ATM,,0
+565,Investment,Fidelity Contribution,,0
+1560,Groceries,Safeway,,0
+1364,Transport,Transit,,0
+1023,Transport,Uber,,0
+1322,Health & Fitness,Urgent Care,,0
+803,Dining & Coffee,DoorDash,,0
+382,Dining & Coffee,DoorDash,,0
+1089,Transport,Uber,,0
+635,Investment,Dividend Payout,,0
+674,Transport,Transit,,0
+181,Transport,Uber,,0
+240,Transport,Shell,,0
+364,Groceries,Safeway,,0
+1060,Groceries,Whole Foods,,0
+1413,Groceries,Safeway,,0
+1012,Transport,Lyft,,0
+1079,Dining & Coffee,Local Diner,,0
+1045,Health & Fitness,Anytime Fitness,,0
+548,Entertainment,Steam,,0
+924,Groceries,Safeway,,0
+1528,Utilities,Comcast,,0
+1119,Subscriptions,Spotify,,0
+763,Shopping,Amazon,,0
+998,Dining & Coffee,DoorDash,,0
+72,Other,Check,,0
+92,Dining & Coffee,Chipotle,,0
+950,Transport,Transit,,0
+703,Health & Fitness,Urgent Care,,0
+479,Shopping,Target,,0
+1013,Transport,Uber,,0
+120,Shopping,Target,,0
+1399,Income,Employer Payroll,,0
+1225,Dining & Coffee,Local Diner,,0
+480,Shopping,Best Buy,,0
+71,Other,ATM,,0
+1294,Transport,Lyft,,0
+536,Transport,Uber,,0
+254,Shopping,Target,,0
+1483,Groceries,Whole Foods,,0
+1582,Transport,Shell,,0
+1262,Subscriptions,iCloud,,0
+1123,Income,Employer Payroll,,0
+961,Shopping,Amazon,,0
+867,Dining & Coffee,Local Diner,,0
+561,Subscriptions,Netflix,,0
+1208,Groceries,Safeway,,0
+1716,Subscriptions,Spotify,346,0
+1592,Transport,Shell,,0
+196,Shopping,Best Buy,,0
+43,Utilities,Comcast,,0
+1535,Shopping,Target,,0
+746,Transport,Shell,,0
+1481,Other,ATM,,0
+786,Groceries,Trader Joes,,0
+1138,Dining & Coffee,Starbucks,,0
+1074,Dining & Coffee,DoorDash,,0
+787,Groceries,Trader Joes,,0
+664,Dining & Coffee,Starbucks,,0
+283,Groceries,Trader Joes,,0
+208,Income,Employer Payroll,,0
+609,Utilities,Comcast,,0
+574,Groceries,Whole Foods,,1
+1340,Groceries,Trader Joes,,0
+1488,Groceries,Trader Joes,,0
+143,Investment,Dividend Payout,,0
+997,Groceries,Whole Foods,,0
+595,Transport,Transit,,0
+901,Shopping,Amazon,,0
+850,Income,Employer Payroll,,0
+1644,Dining & Coffee,Chipotle,,0
+49,Shopping,Amazon,,0
+1363,Transport,Transit,,0
+1155,Dining & Coffee,Chipotle,,0
+1634,Groceries,Safeway,,0
+695,Entertainment,Steam,,0
+956,Transport,Lyft,,0
+1438,Transport,Shell,,0
+483,Entertainment,Ticketmaster,,0
+1370,Utilities,Water/Sewer,,0
+174,Dining & Coffee,Starbucks,,0
+849,Income,Employer Payroll,,0
+701,Health & Fitness,Anytime Fitness,,0
+1471,Travel,Airbnb,,0
+499,Other,Wire Fee,,0
+492,Subscriptions,Netflix,,0
+1542,Entertainment,Steam,,0
+372,Dining & Coffee,DoorDash,,0
+167,Dining & Coffee,Chipotle,,0
+152,Groceries,Safeway,,0
+1278,Groceries,Whole Foods,,0
+761,Shopping,Best Buy,,0
+1520,Transport,Lyft,,0
+441,Dining & Coffee,Starbucks,,0
+979,Subscriptions,Netflix,,0
+1066,Groceries,Safeway,,0
+129,Entertainment,Ticketmaster,,0
+1534,Shopping,Target,,0
+1394,Travel,Alaska Airlines,,0
+1206,Groceries,Whole Foods,,0
+1200,Other,Check,,0
+1281,Dining & Coffee,DoorDash,,0
+1366,Transport,Uber,,0
+232,Dining & Coffee,DoorDash,,0
+514,Dining & Coffee,Chipotle,,0
+472,Shopping,Best Buy,,0
+880,Dining & Coffee,Starbucks,,0
+1349,Dining & Coffee,Chipotle,,0
+777,Subscriptions,Spotify,,0
+887,Transport,Lyft,,0
+292,Groceries,Trader Joes,,0
+1678,Shopping,Amazon,,0
+1371,Utilities,Water/Sewer,,0
+310,Transport,Lyft,,0
+65,Income,Employer Payroll,,0
+1094,Utilities,Comcast,,0
+90,Dining & Coffee,Local Diner,,0
+160,Dining & Coffee,Local Diner,,0
+668,Dining & Coffee,Chipotle,,0
+249,Rent/Housing,Landlord LLC,,0
+265,Health & Fitness,Anytime Fitness,,0
+1171,Rent/Housing,Landlord LLC,,0
+651,Groceries,Whole Foods,,0
+727,Dining & Coffee,Starbucks,,0
+1033,Shopping,Target,,0
+11,Groceries,Safeway,,0
+1428,Dining & Coffee,DoorDash,,0
+228,Dining & Coffee,Starbucks,,0
+38,Transport,Uber,,0
+1050,Subscriptions,Spotify,,0
+489,Health & Fitness,Urgent Care,,0
+494,Income,Employer Payroll,,0
+837,Entertainment,Ticketmaster,,1
+406,Shopping,Amazon,,0
+835,Entertainment,Ticketmaster,,0
+967,Shopping,Amazon,,0
+48,Shopping,Amazon,,0
+1626,Other,Check,,0
+809,Dining & Coffee,DoorDash,,0
+634,Income,Employer Payroll,,0
+1524,Transport,Uber,,0
+636,Investment,Fidelity Contribution,,0
+1496,Groceries,Trader Joes,,0
+1167,Utilities,Comcast,,0
+1280,Groceries,Trader Joes,,0
+1029,Rent/Housing,Landlord LLC,,0
+1468,Health & Fitness,Urgent Care,,0
+1584,Transport,Uber,,0
+1159,Transport,Lyft,,0
+506,Groceries,Safeway,,0
+25,Dining & Coffee,Chipotle,,0
+1270,Other,Check,,0
+1632,Groceries,Whole Foods,,0
+224,Dining & Coffee,Local Diner,,0
+970,Entertainment,Steam,,0
+476,Shopping,Best Buy,,0
+1049,Subscriptions,Netflix,,1
+687,Shopping,Target,,0
+644,Groceries,Whole Foods,,0
+85,Dining & Coffee,Local Diner,,0
+700,Health & Fitness,CVS Pharmacy,,0
+795,Dining & Coffee,Local Diner,,0
+1705,Dining & Coffee,Chipotle,592,0
+893,Transport,Shell,,0
+824,Utilities,Seattle City Light,,0
+253,Shopping,Target,,0
+1449,Utilities,Water/Sewer,,0
+166,Dining & Coffee,Local Diner,,0
+230,Dining & Coffee,Starbucks,,0
+928,Groceries,Whole Foods,,0
+1219,Dining & Coffee,Local Diner,,0
+960,Rent/Housing,Landlord LLC,,0
+752,Transport,Shell,,0
+1113,Health & Fitness,CVS Pharmacy,,0
+932,Dining & Coffee,Starbucks,,0
+827,Rent/Housing,Landlord LLC,,0
+453,Dining & Coffee,Chipotle,,0
+147,Groceries,Whole Foods,,0
+805,Dining & Coffee,Starbucks,,0
+347,Subscriptions,iCloud,,0
+741,Dining & Coffee,DoorDash,,0
+1099,Shopping,Best Buy,,0
+274,Investment,Fidelity Contribution,,0
+1378,Shopping,Target,,0
+36,Transport,Lyft,,1
+1236,Utilities,Water/Sewer,,0
+128,Entertainment,Steam,,0
+101,Dining & Coffee,DoorDash,,0
+523,Dining & Coffee,Starbucks,,0
+947,Dining & Coffee,Starbucks,,0
+996,Groceries,Trader Joes,,0
+794,Groceries,Safeway,,0
+1507,Dining & Coffee,DoorDash,,0
+719,Groceries,Whole Foods,,0
+1555,Other,Venmo,,0
+1037,Shopping,Amazon,,0
+760,Shopping,Amazon,,0
+879,Dining & Coffee,Local Diner,,0
+1673,Shopping,Target,,0
+828,Shopping,Best Buy,,0
+1713,Dining & Coffee,Local Diner,1357,0
+1223,Dining & Coffee,Starbucks,,0
+1127,Other,Venmo,,0
+1065,Groceries,Trader Joes,,0
+1046,Health & Fitness,CVS Pharmacy,,0
+260,Entertainment,AMC Theatres,,0
+311,Transport,Shell,,0
+1416,Dining & Coffee,Chipotle,,0
+1540,Entertainment,Steam,,0
+980,Subscriptions,Netflix,,0
+1212,Groceries,Safeway,,0
+925,Groceries,Trader Joes,,0
+356,Groceries,Whole Foods,,0
+203,Health & Fitness,CVS Pharmacy,,0
+156,Groceries,Safeway,,0
+1670,Rent/Housing,Landlord LLC,,0
+1660,Transport,Shell,,0
+1662,Transport,Transit,,0
+86,Dining & Coffee,Local Diner,,0
+1609,Entertainment,Steam,,0
+602,Transport,Shell,,0
+1374,Shopping,Amazon,,0
+699,Health & Fitness,Anytime Fitness,,0
+1442,Transport,Transit,,0
+164,Dining & Coffee,Local Diner,,0
+1007,Dining & Coffee,Chipotle,,0
+1299,Transport,Uber,,0
+1518,Transport,Lyft,,0
+1465,Entertainment,AMC Theatres,,0
+70,Other,Wire Fee,,0
+1198,Other,Check,,0
+1649,Dining & Coffee,Starbucks,,0
+296,Dining & Coffee,DoorDash,,0
+1603,Shopping,Amazon,,0
+407,Shopping,Amazon,,0
+439,Groceries,Safeway,,0
+838,Health & Fitness,CVS Pharmacy,,0
+84,Groceries,Whole Foods,,0
+1635,Groceries,Whole Foods,,0
+740,Dining & Coffee,Local Diner,,0
+568,Groceries,Safeway,,0
+665,Dining & Coffee,Chipotle,,0
+239,Transport,Transit,,0
+909,Health & Fitness,Urgent Care,,0
+713,Other,Wire Fee,,0
+1121,Subscriptions,Spotify,,0
+1017,Transport,Uber,,0
+1234,Transport,Lyft,,0
+312,Transport,Transit,,0
+313,Transport,Transit,,0
+437,Groceries,Whole Foods,,0
+1450,Rent/Housing,Landlord LLC,,0
+1591,Transport,Uber,,0
+1243,Shopping,Best Buy,,0
+945,Dining & Coffee,DoorDash,,0
+335,Entertainment,Steam,,0
+326,Shopping,Target,,0
+590,Dining & Coffee,Starbucks,,0
+130,Health & Fitness,CVS Pharmacy,,0
+1205,Groceries,Whole Foods,,0
+1427,Dining & Coffee,Local Diner,,0
+57,Health & Fitness,CVS Pharmacy,,0
+1395,Subscriptions,Spotify,,0
+1724,Groceries,Safeway,222,0
+1643,Groceries,Whole Foods,,0
+1512,Transport,Uber,,0
+1701,Groceries,Trader Joes,432,0
+1666,Utilities,Seattle City Light,,0
+183,Transport,Uber,,0
+227,Dining & Coffee,DoorDash,,0
+1510,Dining & Coffee,Chipotle,,0
+836,Entertainment,AMC Theatres,,0
+1400,Investment,Dividend Payout,,0
+402,Shopping,Best Buy,,0
+990,Groceries,Safeway,,0
+822,Transport,Shell,,0
+610,Utilities,Comcast,,0
+766,Shopping,Amazon,,0
+45,Rent/Housing,Landlord LLC,,0
+612,Shopping,Amazon,,0
+178,Dining & Coffee,Starbucks,,0
+712,Other,Venmo,,0
+81,Groceries,Safeway,,0
+1491,Groceries,Whole Foods,,0
+987,Groceries,Trader Joes,,0
+1178,Entertainment,AMC Theatres,,0
+1376,Shopping,Best Buy,,0
+1192,Subscriptions,Netflix,,0
+1401,Investment,Fidelity Contribution,,0
+1697,Investment,Dividend Payout,,0
+488,Health & Fitness,CVS Pharmacy,,0
+56,Entertainment,AMC Theatres,,0
+1567,Dining & Coffee,Chipotle,,0
+1258,Travel,Marriott,,0
+1454,Shopping,Best Buy,,0
+617,Shopping,Best Buy,,0
+1268,Other,Check,,0
+1183,Health & Fitness,CVS Pharmacy,,0
+94,Dining & Coffee,Chipotle,,0
+279,Other,ATM,,0
+1071,Dining & Coffee,Starbucks,,0
+1630,Other,Check,,0
+1382,Entertainment,Ticketmaster,,0
+447,Dining & Coffee,Starbucks,,0
+28,Dining & Coffee,Local Diner,,0
+670,Transport,Uber,,0
+1302,Utilities,Water/Sewer,,0
+169,Dining & Coffee,Local Diner,,0
+236,Dining & Coffee,DoorDash,,0
+269,Subscriptions,Spotify,,0
+524,Dining & Coffee,DoorDash,,0
+398,Utilities,Water/Sewer,,0
+1317,Entertainment,AMC Theatres,,0
+721,Groceries,Trader Joes,,0
+117,Rent/Housing,Landlord LLC,,0
+305,Dining & Coffee,Starbucks,,0
+768,Entertainment,Ticketmaster,,0
+847,Subscriptions,iCloud,,0
+706,Subscriptions,iCloud,,0
+937,Dining & Coffee,DoorDash,,0
+965,Shopping,Best Buy,,0
+161,Dining & Coffee,Starbucks,,0
+1161,Transport,Transit,,0
+1500,Dining & Coffee,Starbucks,,0
+823,Utilities,Seattle City Light,,0
+486,Entertainment,Steam,,0
+1403,Other,Wire Fee,,0
+1611,Health & Fitness,Urgent Care,,0
+459,Transport,Uber,,0
+223,Groceries,Safeway,,0
+1210,Groceries,Whole Foods,,0
+1075,Dining & Coffee,Local Diner,,0
+176,Dining & Coffee,Chipotle,,0
+1552,Income,Employer Payroll,,0
+302,Dining & Coffee,Local Diner,,0
+1259,Travel,Airbnb,,0
+462,Transport,Transit,,0
+611,Rent/Housing,Landlord LLC,,0
+1053,Income,Employer Payroll,,0
+1516,Transport,Shell,,0
+546,Shopping,Target,,0
+1141,Dining & Coffee,Local Diner,,0
+934,Dining & Coffee,Chipotle,,0
+859,Groceries,Safeway,,0
+796,Dining & Coffee,Local Diner,,0
+10,Groceries,Trader Joes,,0
+304,Dining & Coffee,Starbucks,,1
+1031,Shopping,Target,,0
+359,Groceries,Whole Foods,,0
+21,Dining & Coffee,DoorDash,,0
+1306,Shopping,Target,,0
+333,Entertainment,Steam,,0
+226,Dining & Coffee,DoorDash,,0
+1336,Groceries,Safeway,,0
+1432,Dining & Coffee,Chipotle,,0
+1351,Dining & Coffee,Chipotle,,0
+709,Income,Employer Payroll,,0
+840,Health & Fitness,CVS Pharmacy,,0
+1213,Dining & Coffee,Chipotle,,0
+587,Dining & Coffee,Local Diner,,0
+1115,Health & Fitness,Anytime Fitness,,0
+354,Other,Wire Fee,,0
+978,Subscriptions,Netflix,,0
+414,Health & Fitness,Anytime Fitness,,0
+317,Transport,Lyft,,0
+815,Transport,Shell,,0
+1149,Dining & Coffee,Chipotle,,0
+44,Utilities,Comcast,,0
+175,Dining & Coffee,Chipotle,,0
+503,Groceries,Safeway,,0
+199,Entertainment,Steam,,0
+309,Transport,Shell,,0
+714,Groceries,Whole Foods,,0
+1508,Dining & Coffee,Starbucks,,0
+37,Transport,Uber,,0
+344,Travel,Airbnb,,0
+1203,Groceries,Trader Joes,,0
+930,Groceries,Trader Joes,,0
+171,Dining & Coffee,Local Diner,,0
+1434,Dining & Coffee,DoorDash,,0
+1407,Groceries,Trader Joes,,0
+111,Transport,Uber,,0
+1699,Other,Check,,0
+882,Dining & Coffee,Local Diner,,0
+30,Dining & Coffee,Chipotle,,0
+1462,Entertainment,AMC Theatres,,0
+1467,Health & Fitness,Anytime Fitness,,0
+1570,Dining & Coffee,DoorDash,,0
+301,Dining & Coffee,Starbucks,,0
+1346,Groceries,Safeway,,0
+1353,Dining & Coffee,Starbucks,,0
+466,Utilities,Comcast,,0
+430,Groceries,Trader Joes,,0
+904,Entertainment,Ticketmaster,,1
+1202,Other,Wire Fee,,0
+316,Transport,Lyft,,0
+977,Travel,Marriott,,0
+1537,Shopping,Amazon,,0
+1564,Groceries,Safeway,,0
+759,Shopping,Target,,0
+773,Health & Fitness,Anytime Fitness,,0
+107,Transport,Shell,,0
+1361,Transport,Transit,,1
+1539,Entertainment,Ticketmaster,,0
+938,Dining & Coffee,Local Diner,,0
+1191,Subscriptions,Netflix,,0
+723,Groceries,Trader Joes,,0
+42,Utilities,Seattle City Light,,0
+368,Groceries,Trader Joes,,0
+33,Transport,Lyft,,0
+1648,Dining & Coffee,Local Diner,,0
+484,Entertainment,Ticketmaster,,0
+1696,Income,Employer Payroll,,0
+1492,Groceries,Safeway,,0
+1328,Subscriptions,Spotify,,0
+1082,Dining & Coffee,Starbucks,,0
+871,Dining & Coffee,Starbucks,,0
+1197,Investment,Dividend Payout,,0
+1406,Groceries,Safeway,,0
+1344,Groceries,Trader Joes,,0
+468,Utilities,Seattle City Light,,0
+1112,Health & Fitness,CVS Pharmacy,,0
+1558,Groceries,Whole Foods,,0
+1032,Shopping,Best Buy,,0
+1128,Other,Check,,0
+1096,Utilities,Seattle City Light,,0
+1027,Utilities,Water/Sewer,,0
+1125,Investment,Fidelity Contribution,,0
+913,Subscriptions,Spotify,,0
+749,Transport,Shell,,0
+550,Entertainment,AMC Theatres,,0
+320,Transport,Uber,,0
+645,Groceries,Safeway,,0
+1300,Transport,Transit,,0
+1621,Subscriptions,Netflix,,0
+810,Dining & Coffee,Local Diner,,0
+993,Groceries,Whole Foods,,0
+866,Dining & Coffee,Local Diner,,0
+1039,Shopping,Amazon,,0
+652,Dining & Coffee,Starbucks,,0
+771,Health & Fitness,Urgent Care,,0
+789,Groceries,Safeway,,0
+1658,Transport,Lyft,,0
+1615,Health & Fitness,Anytime Fitness,,0
+697,Entertainment,Steam,,0
+192,Shopping,Target,,0
+323,Utilities,Water/Sewer,,0
+594,Transport,Uber,,0
+884,Dining & Coffee,Chipotle,,0
+1199,Other,Venmo,,0
+275,Investment,Dividend Payout,,0
+125,Entertainment,AMC Theatres,,0
+964,Shopping,Amazon,,0
+891,Transport,Shell,,0
+1612,Health & Fitness,Urgent Care,,0
+285,Groceries,Whole Foods,,0
+1690,Travel,Airbnb,,0
+350,Investment,Dividend Payout,,0
+1717,Health & Fitness,Urgent Care,772,0
+27,Dining & Coffee,DoorDash,,0
+1339,Groceries,Trader Joes,,0
+518,Dining & Coffee,Chipotle,,0
+1526,Utilities,Water/Sewer,,0
+1018,Transport,Lyft,,0
+558,Travel,Alaska Airlines,,0
+202,Health & Fitness,CVS Pharmacy,,0
+747,Transport,Transit,,0
+1369,Transport,Uber,,0
+1313,Shopping,Amazon,,0
+1600,Shopping,Best Buy,,0
+336,Entertainment,Steam,,0
+865,Groceries,Whole Foods,,0
+1469,Health & Fitness,CVS Pharmacy,,0
+1429,Dining & Coffee,Chipotle,,0
+692,Shopping,Amazon,,0
+1087,Transport,Transit,,0
+862,Groceries,Whole Foods,,0
+387,Transport,Transit,,0
+321,Utilities,Water/Sewer,,0
+1700,Other,ATM,,0
+118,Shopping,Target,,0
+195,Shopping,Best Buy,,0
+1665,Transport,Lyft,,0
+247,Utilities,Water/Sewer,,0
+673,Transport,Shell,,0
+1251,Entertainment,Ticketmaster,,0
+213,Other,Check,,0
+779,Income,Employer Payroll,,0
+1418,Dining & Coffee,Local Diner,,0
+189,Utilities,Comcast,,0
+1397,Subscriptions,Spotify,,0
+1557,Groceries,Trader Joes,,0
+289,Groceries,Trader Joes,,0
+1047,Health & Fitness,CVS Pharmacy,,0
+261,Health & Fitness,Anytime Fitness,,0
+792,Groceries,Trader Joes,,0
+498,Other,Check,,0
+639,Other,Venmo,,0
+1343,Groceries,Safeway,,0
+780,Income,Employer Payroll,,0
+355,Other,ATM,,0
+817,Transport,Uber,,0
+1675,Shopping,Amazon,,0
+497,Other,Check,,0
+19,Dining & Coffee,Starbucks,,0
+449,Dining & Coffee,Chipotle,,0
+1517,Transport,Shell,,0
+286,Groceries,Safeway,,0
+841,Health & Fitness,CVS Pharmacy,,0
+1022,Transport,Shell,,0
+1357,Dining & Coffee,Local Diner,,0
+620,Shopping,Best Buy,,0
+1100,Shopping,Target,,0
+193,Shopping,Target,,0
+144,Other,Check,,0
+1479,Other,ATM,,0
+225,Dining & Coffee,Starbucks,,0
+1341,Groceries,Safeway,,0
+1276,Groceries,Safeway,,0
+508,Groceries,Trader Joes,,0
+1084,Transport,Lyft,,0
+91,Dining & Coffee,Starbucks,,0
+538,Utilities,Seattle City Light,,0
+334,Entertainment,Steam,,0
+976,Travel,Alaska Airlines,,0
+654,Dining & Coffee,Local Diner,,0
+588,Dining & Coffee,Chipotle,,0
+337,Entertainment,AMC Theatres,,0
+916,Income,Employer Payroll,,0
+1184,Health & Fitness,Anytime Fitness,,0
+949,Transport,Uber,,1
+338,Health & Fitness,Anytime Fitness,,0
+404,Shopping,Target,,0
+158,Groceries,Trader Joes,,0
+646,Groceries,Safeway,,0
+1076,Dining & Coffee,Local Diner,,0
+1484,Groceries,Trader Joes,,0
+34,Transport,Shell,,0
+1422,Dining & Coffee,Chipotle,,0
+1245,Shopping,Target,,0
+1335,Other,Wire Fee,,0
+327,Shopping,Target,,0
+530,Transport,Shell,,0
+153,Groceries,Trader Joes,,0
+532,Transport,Shell,,0
+1714,Dining & Coffee,Local Diner,944,0
+1622,Income,Employer Payroll,,0
+1323,Health & Fitness,CVS Pharmacy,,0
+1657,Dining & Coffee,Chipotle,,0
+1650,Dining & Coffee,Local Diner,,0
+12,Groceries,Safeway,,0
+1572,Dining & Coffee,Local Diner,,0
+765,Shopping,Target,,0
+170,Dining & Coffee,Local Diner,,0
+1217,Dining & Coffee,Starbucks,,0
+17,Dining & Coffee,Chipotle,,0
+300,Dining & Coffee,Starbucks,,0
+1062,Groceries,Safeway,,0
+205,Subscriptions,iCloud,,0
+831,Shopping,Target,,0
+1284,Dining & Coffee,Local Diner,,0
+923,Groceries,Safeway,,0
+525,Dining & Coffee,Starbucks,,0
+1708,Subscriptions,Netflix,418,0
+173,Dining & Coffee,Starbucks,,0
+339,Health & Fitness,Anytime Fitness,,0
+139,Subscriptions,iCloud,,0
+418,Subscriptions,Netflix,,0
+1242,Shopping,Amazon,,0
+1424,Dining & Coffee,DoorDash,,0
+799,Dining & Coffee,Chipotle,,0
+358,Groceries,Safeway,,0
+308,Transport,Shell,,0
+627,Health & Fitness,Anytime Fitness,,0
+61,Subscriptions,Netflix,,0
+586,Dining & Coffee,DoorDash,,1
+1315,Shopping,Target,,0
+416,Health & Fitness,CVS Pharmacy,,0
+1041,Entertainment,Ticketmaster,,0
+1151,Dining & Coffee,Local Diner,,0
+1721,Utilities,Comcast,755,0
+361,Groceries,Whole Foods,,0
+1695,Income,Employer Payroll,,0
+957,Utilities,Water/Sewer,,0
+1722,Groceries,Trader Joes,1488,0
+988,Groceries,Safeway,,0
+212,Other,Check,,0
+1645,Dining & Coffee,DoorDash,,0
+1521,Transport,Transit,,0
+739,Dining & Coffee,Local Diner,,0
+895,Utilities,Water/Sewer,,0
+473,Shopping,Amazon,,0
+858,Groceries,Whole Foods,,0
+340,Health & Fitness,CVS Pharmacy,,0
+816,Transport,Lyft,,0
+1595,Utilities,Comcast,,0
+1153,Dining & Coffee,Local Diner,,0
+424,Investment,Dividend Payout,,0
+545,Shopping,Amazon,,0
+1505,Dining & Coffee,Local Diner,,0
+1544,Health & Fitness,Urgent Care,,0
+894,Utilities,Seattle City Light,,0
+397,Utilities,Comcast,,0
+1182,Entertainment,AMC Theatres,,0
+1267,Other,Venmo,,0
+1718,Dining & Coffee,Chipotle,1571,0
+1316,Shopping,Amazon,,0
+522,Dining & Coffee,Local Diner,,0
+1338,Groceries,Whole Foods,,0
+732,Dining & Coffee,Chipotle,,0
+1477,Investment,Fidelity Contribution,,0
+1456,Shopping,Target,,0
+1627,Other,Wire Fee,,0
+1164,Transport,Shell,,0
+1402,Other,ATM,,0
+1068,Groceries,Whole Foods,,0
+16,Dining & Coffee,Chipotle,,0
+556,Health & Fitness,Anytime Fitness,,0
+369,Dining & Coffee,Chipotle,,0
+598,Transport,Shell,,0
+490,Health & Fitness,CVS Pharmacy,,0
+737,Dining & Coffee,Local Diner,,0
+4,Groceries,Trader Joes,,0
+1295,Transport,Transit,,0
+77,Groceries,Trader Joes,,0
+1514,Transport,Transit,,0
+624,Entertainment,AMC Theatres,,0
+1230,Transport,Transit,,0
+819,Transport,Shell,,0
+235,Dining & Coffee,Starbucks,,1
+1423,Dining & Coffee,Starbucks,,0
+520,Dining & Coffee,DoorDash,,0
+1106,Entertainment,AMC Theatres,,0
+1455,Shopping,Target,,0
+198,Entertainment,Steam,,0
+669,Transport,Lyft,,0
+769,Entertainment,Ticketmaster,,0
+1233,Transport,Shell,,0
+1296,Transport,Shell,,0
+1694,Subscriptions,Spotify,,0
+1273,Groceries,Whole Foods,,0
+52,Shopping,Target,,0
+218,Groceries,Safeway,,0
+1078,Dining & Coffee,Starbucks,,0
+1641,Groceries,Whole Foods,,0
+551,Health & Fitness,Urgent Care,,0
+1304,Utilities,Comcast,,0
+1661,Transport,Lyft,,0
+537,Transport,Uber,,0
+277,Other,ATM,,0
+604,Transport,Lyft,,0
+303,Dining & Coffee,Chipotle,,0
+1287,Dining & Coffee,Chipotle,,0
+109,Transport,Uber,,0
+591,Dining & Coffee,Starbucks,,0
+1664,Transport,Lyft,,0
+1599,Shopping,Amazon,,0
+1605,Shopping,Amazon,,0
+491,Subscriptions,Netflix,,0
+328,Shopping,Amazon,,0
+255,Shopping,Best Buy,,1
+1638,Groceries,Trader Joes,,0
+534,Transport,Lyft,,0
+1470,Travel,Airbnb,,0
+616,Shopping,Amazon,,0
+477,Shopping,Target,,0
+576,Groceries,Trader Joes,,0
+510,Groceries,Trader Joes,,0
+1691,Travel,Alaska Airlines,,0
+1458,Shopping,Target,,0
+1425,Dining & Coffee,Chipotle,,0
+1566,Groceries,Trader Joes,,0
+927,Groceries,Whole Foods,,0
+1044,Entertainment,AMC Theatres,,0
+14,Groceries,Safeway,,0
+1563,Groceries,Trader Joes,,0
+1228,Transport,Transit,,0
+471,Shopping,Best Buy,,0
+1196,Investment,Dividend Payout,,0
+290,Groceries,Trader Joes,,0
+6,Groceries,Trader Joes,,0
+373,Dining & Coffee,DoorDash,,0
+429,Other,ATM,,0
+560,Subscriptions,iCloud,,0
+1209,Groceries,Trader Joes,,0
+842,Health & Fitness,CVS Pharmacy,,0
+788,Groceries,Safeway,,0
+1162,Transport,Lyft,,0
+1698,Investment,Fidelity Contribution,,0
+1058,Other,ATM,,0
+1545,Health & Fitness,CVS Pharmacy,,0
+896,Utilities,Comcast,,0
+318,Transport,Shell,,0
+1587,Transport,Uber,,0
+1009,Dining & Coffee,Chipotle,,0
+1086,Transport,Lyft,,0
+1381,Entertainment,AMC Theatres,,0
+1040,Shopping,Target,,0
+832,Shopping,Amazon,,0
+1547,Travel,Alaska Airlines,,0
+401,Shopping,Amazon,,0
+1430,Dining & Coffee,Chipotle,,0
+122,Shopping,Best Buy,,0
+1168,Utilities,Comcast,,0
+78,Groceries,Whole Foods,,0
+583,Dining & Coffee,DoorDash,,0
+251,Shopping,Target,,0
+1421,Dining & Coffee,DoorDash,,0
+507,Groceries,Trader Joes,,0
+1240,Shopping,Best Buy,,0
+342,Travel,Alaska Airlines,,0
+32,Transport,Uber,,0
+1051,Subscriptions,iCloud,,0
+1061,Groceries,Safeway,,0
+914,Subscriptions,Netflix,,0
+1020,Transport,Transit,,0
+145,Other,ATM,,0
+885,Dining & Coffee,Local Diner,,0
+256,Entertainment,Steam,,0
+1452,Shopping,Best Buy,,0
+1590,Transport,Lyft,,0
+920,Other,Wire Fee,,0
+744,Dining & Coffee,Starbucks,,0
+705,Subscriptions,iCloud,,0
+1174,Shopping,Best Buy,,0
+1530,Rent/Housing,Landlord LLC,,0
+541,Rent/Housing,Landlord LLC,,0
+1633,Groceries,Whole Foods,,0
+1124,Investment,Fidelity Contribution,,0
+1679,Shopping,Target,,0
+363,Groceries,Whole Foods,,0
+234,Dining & Coffee,Starbucks,,0
+124,Shopping,Target,,0
+299,Dining & Coffee,DoorDash,,0
+1431,Dining & Coffee,Local Diner,,0
+1098,Rent/Housing,Landlord LLC,,0
+388,Transport,Transit,,0
+1614,Health & Fitness,Urgent Care,,1
+952,Transport,Lyft,,0
+1503,Dining & Coffee,Starbucks,,0
+613,Shopping,Best Buy,,0
+648,Groceries,Safeway,,0
+1265,Investment,Fidelity Contribution,,0
+1107,Entertainment,AMC Theatres,,0
+154,Groceries,Trader Joes,,0
+162,Dining & Coffee,DoorDash,,0
+857,Groceries,Trader Joes,,0
+1444,Transport,Transit,,0
+410,Entertainment,Steam,,0
+409,Entertainment,Steam,,0
+1387,Health & Fitness,Urgent Care,,0
+1156,Transport,Lyft,,0
+121,Shopping,Best Buy,,0
+1715,Groceries,Whole Foods,284,0
+1261,Subscriptions,Netflix,,0
+1504,Dining & Coffee,DoorDash,,0
+1310,Shopping,Best Buy,,0
+266,Travel,Alaska Airlines,,0
+241,Transport,Lyft,,0
+146,Groceries,Trader Joes,,0
+798,Dining & Coffee,Starbucks,,0
+1181,Entertainment,AMC Theatres,,0
+434,Groceries,Safeway,,0
+549,Entertainment,AMC Theatres,,0
+1318,Entertainment,Ticketmaster,,0
+436,Groceries,Whole Foods,,0
+756,Rent/Housing,Landlord LLC,,0
+1231,Transport,Transit,,0
+1092,Transport,Transit,,0
+1222,Dining & Coffee,Local Diner,,0
+1607,Shopping,Amazon,,0
+1525,Transport,Shell,,0
+731,Dining & Coffee,DoorDash,,0
+1527,Utilities,Comcast,,0
+751,Transport,Lyft,,0
+702,Health & Fitness,Urgent Care,,1
+257,Entertainment,Ticketmaster,,0
+1561,Groceries,Whole Foods,,0
+1131,Groceries,Whole Foods,,0
+1373,Rent/Housing,Landlord LLC,,0
+9,Groceries,Safeway,,0
+1396,Subscriptions,Netflix,,0
+163,Dining & Coffee,Chipotle,,0
+250,Shopping,Target,,0
+1636,Groceries,Safeway,,0
+690,Shopping,Best Buy,,0
+1680,Entertainment,AMC Theatres,,0
+1059,Other,Check,,0
+547,Shopping,Best Buy,,0
+390,Transport,Lyft,,0
+892,Transport,Uber,,0
+188,Utilities,Comcast,,0
+1253,Entertainment,Ticketmaster,,0
+607,Transport,Shell,,0
+973,Health & Fitness,CVS Pharmacy,,0
+578,Groceries,Whole Foods,,0
+465,Transport,Shell,,0
+658,Dining & Coffee,Chipotle,,0
+1487,Groceries,Trader Joes,,0
+1390,Health & Fitness,Urgent Care,,0
+100,Dining & Coffee,Local Diner,,0
+41,Utilities,Water/Sewer,,0
+104,Transport,Lyft,,0
+396,Utilities,Comcast,,0
+141,Income,Employer Payroll,,0
+643,Groceries,Whole Foods,,0
+543,Shopping,Amazon,,0
+888,Transport,Transit,,0
+1461,Shopping,Amazon,,0
+745,Transport,Uber,,0
+618,Shopping,Target,,0
+764,Shopping,Target,,0
+519,Dining & Coffee,Chipotle,,0
+262,Health & Fitness,Anytime Fitness,,0
+584,Dining & Coffee,Starbucks,,0
+79,Groceries,Trader Joes,,0
+1301,Utilities,Water/Sewer,,0
+877,Dining & Coffee,Starbucks,,0
+995,Groceries,Safeway,,0
+136,Travel,Airbnb,,0
+955,Transport,Shell,,1
+890,Transport,Shell,,0
+678,Transport,Lyft,,0
+493,Subscriptions,Netflix,,0
+458,Transport,Transit,,0
+1325,Health & Fitness,Urgent Care,,0
+1475,Income,Employer Payroll,,0
+630,Subscriptions,Spotify,,0
+1105,Entertainment,Ticketmaster,,0
+814,Dining & Coffee,Chipotle,,0
+735,Dining & Coffee,Local Diner,,0
+114,Utilities,Water/Sewer,,0
+206,Subscriptions,Spotify,,0
+420,Subscriptions,Spotify,,0
+1264,Income,Employer Payroll,,0
+50,Shopping,Best Buy,,0
+905,Entertainment,Ticketmaster,,0
+345,Subscriptions,Netflix,,0
+370,Dining & Coffee,Starbucks,,0
+557,Travel,Alaska Airlines,,0
+115,Utilities,Water/Sewer,,0
+853,Other,Check,,0
+216,Groceries,Safeway,,0
+219,Groceries,Safeway,,0
+451,Dining & Coffee,Chipotle,,0
+322,Utilities,Water/Sewer,,0
+1331,Income,Employer Payroll,,0
+1279,Groceries,Whole Foods,,0
+1260,Subscriptions,Spotify,,0
+377,Dining & Coffee,Chipotle,,0
+411,Entertainment,Steam,,0
+1220,Dining & Coffee,Chipotle,,0
+1057,Other,Venmo,,0

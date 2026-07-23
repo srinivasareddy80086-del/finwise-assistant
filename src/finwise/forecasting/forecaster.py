@@ -23,8 +23,10 @@ from dataclasses import dataclass
 
 from finwise.forecasting.model import MIN_SARIMA_MONTHS, sarima_forecast
 from finwise.forecasting.naive import naive_forecast
+from finwise.privacy.logging_config import get_logger
 
 MIN_HISTORY_MONTHS = 6
+_LOGGER = get_logger("finwise.forecasting")
 
 
 @dataclass
@@ -64,6 +66,8 @@ def forecast_series(series: list[float]) -> ForecastResult:
     n = len(series)
 
     if n < MIN_HISTORY_MONTHS:
+        _LOGGER.info("Forecast refused: only %d month(s) of history (need %d)",
+                     n, MIN_HISTORY_MONTHS)
         return ForecastResult(
             point_estimate=None, method_used="none", n_months_history=n,
             hedge=f"I don't have enough transaction history to forecast this yet "
@@ -84,11 +88,16 @@ def forecast_series(series: list[float]) -> ForecastResult:
     try:
         point = sarima_forecast(series)
         margin = _estimate_error_margin(series, "sarima")
+        _LOGGER.info("Forecast produced via sarima: point=%.2f n_months=%d", point, n)
         return ForecastResult(
             point_estimate=point, method_used="sarima", n_months_history=n,
             hedge=None, error_margin=margin,
         )
     except Exception:
+        # A real degradation event (the primary model failed to fit) --
+        # worth its own audit trail entry, distinct from an ordinary
+        # successful forecast.
+        _LOGGER.exception("SARIMA fit failed, falling back to naive (n_months=%d)", n)
         point = naive_forecast(series)
         margin = _estimate_error_margin(series, "naive")
         return ForecastResult(

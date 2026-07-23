@@ -18,9 +18,12 @@ import anthropic
 
 from finwise import db
 from finwise.guardrails.decline import build_decline_response
+from finwise.privacy.logging_config import get_logger
 from finwise.query_engine import executor, translator
 from finwise.query_engine.confidence import companion_count_sql, hedge_for_sample_size
 from finwise.query_engine.validator import SQLValidationError, validate_sql
+
+_LOGGER = get_logger("finwise.query_engine")
 
 DEFAULT_CACHE_PATH = (
     Path(__file__).resolve().parent.parent.parent.parent
@@ -67,7 +70,13 @@ def answer_question(
     except SQLValidationError as e:
         # The model claimed this was answerable but produced SQL that fails
         # safety validation -- never execute it. Surface as a clear failure,
-        # not a hallucinated number.
+        # not a hallucinated number. Logged at WARNING: a real, genuinely
+        # security-relevant event worth an audit trail, distinct from an
+        # ordinary refusal.
+        _LOGGER.warning(
+            "Generated SQL rejected by validator for question=%r: %s raw_sql=%r",
+            question, e, t.sql,
+        )
         return QueryAnswer(
             question=question,
             answerable=False,

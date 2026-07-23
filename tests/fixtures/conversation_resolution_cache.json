@@ -4,6 +4,11 @@
     "resolution_type": "standalone",
     "resolved_question": "How many transactions did I have in the Rent/Housing category in 2024?"
   },
+  "(no prior turns -- this is the first message)\n---\nHow many transactions do I have on my credit card account in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How many transactions do I have on my credit card account in 2024?"
+  },
   "(no prior turns -- this is the first message)\n---\nHow much did I spend on Dining & Coffee in 2023?": {
     "clarification_needed": "",
     "resolution_type": "standalone",

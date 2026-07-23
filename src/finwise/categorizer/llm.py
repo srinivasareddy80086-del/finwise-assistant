@@ -30,8 +30,10 @@ import anthropic
 from dotenv import load_dotenv
 
 from finwise.categorizer.taxonomy import CATEGORIES, CATEGORY_NAMES
+from finwise.privacy.logging_config import get_logger
 
 MODEL = "claude-opus-4-8"
+_LOGGER = get_logger("finwise.categorizer")
 # The original failure mode this was tuned around (large batches silently
 # under-filling results) is now structurally prevented by _result_schema's
 # `required` keys -- an incomplete response fails schema validation instead
@@ -176,15 +178,25 @@ def categorize_descriptions(
         n_calls = 0
         for start in range(0, len(unique_uncached), batch_size):
             batch = unique_uncached[start:start + batch_size]
-            result = _categorize_batch(client, batch)  # raises if any index ends up missing
+            try:
+                result = _categorize_batch(client, batch)  # raises if any index ends up missing
+            except Exception:
+                _LOGGER.exception(
+                    "Categorization batch API call failed (batch_size=%d)", len(batch)
+                )
+                raise
             n_calls += 1
             for idx, category in result.items():
                 cache[batch[idx]] = category
             save_cache(cache, cache_path)  # persist after every batch, not just at the end
-        print(f"  Claude categorizer: {n_calls} API call(s) for {len(unique_uncached)} "
-              f"uncached description(s); {len(descriptions) - len(unique_uncached)} served from cache.")
+        summary = (f"Claude categorizer: {n_calls} API call(s) for {len(unique_uncached)} "
+                   f"uncached description(s); {len(descriptions) - len(unique_uncached)} served from cache.")
+        print(f"  {summary}")
+        _LOGGER.info(summary)
     else:
-        print(f"  Claude categorizer: all {len(descriptions)} description(s) served from cache "
-              f"(0 API calls).")
+        summary = (f"Claude categorizer: all {len(descriptions)} description(s) served from "
+                   f"cache (0 API calls).")
+        print(f"  {summary}")
+        _LOGGER.info(summary)
 
     return {d: cache[d] for d in descriptions}

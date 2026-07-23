@@ -158,12 +158,27 @@ def _run_categorize(message: str) -> tuple[str, dict]:
     return f"'{merchant}' would be categorized as: {category}.", {"merchant": merchant, "category": category}
 
 
+_ROUTING_LOGGER = get_logger("finwise.routing")
+
+
 def route_and_execute(
     session: Session, message: str, db_path=db.DEFAULT_DB_PATH,
 ) -> OrchestratorResult:
+    """Every routing decision is logged for audit -- a commitment made in
+    docs/metrics.md back in Phase 1 ("Every routing decision is logged for
+    audit") that wasn't actually implemented until Phase 11's privacy-audit
+    follow-up found the gap. The message text is logged in full (not just
+    the intent) because that's what audit logs are for -- the masking
+    filter/formatter from get_logger() applies automatically, so any
+    account number/card number/SSN/API-key-shaped text a user happens to
+    type is still safe to log."""
     start = time.perf_counter()
     intent = classify(message)
     routing_latency_ms = (time.perf_counter() - start) * 1000
+    _ROUTING_LOGGER.info(
+        "Routed message intent=%s latency_ms=%.3f message=%r",
+        intent, routing_latency_ms, message,
+    )
 
     with db.get_connection(db_path) as conn:
         if intent == "QUERY":

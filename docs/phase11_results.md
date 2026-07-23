@@ -85,6 +85,90 @@ the logged traceback.
   guarantee that even if a key were accidentally logged, it wouldn't
   survive into the log file.
 
+## Verification and follow-up fixes (2026-07-23)
+
+A dedicated verification pass (not just re-reading the code) tested the
+masking rules against adversarial cases beyond the original test suite and
+found two real bugs, both fixed. All numbers below are from actually
+running the code, not estimated.
+
+### Bug A: a secret split by a literal newline leaked a fragment
+
+The original `_API_KEY_RE` (`sk-ant-[A-Za-z0-9_-]{6,}`) uses a character
+class that doesn't span `\n`. A secret with a literal line break in the
+middle of it (e.g. a wrapped exception message) matched only up to the
+break, leaving the remainder — which no longer starts with `sk-ant-` — as
+plain, unmasked text.
+
+```
+BEFORE (input):  leak: sk-ant-api03-SPLITAC\nROSSLINES123456789
+AFTER masking:   leak: sk-ant-****REDACTED****
+                 ROSSLINES123456789          <- 19-char fragment of the
+                                                 real secret, fully exposed
+```
+
+**Fix:** `_API_KEY_RE` (and `_ACCOUNT_ID_RE`, `_SSN_RE` for consistency)
+now tolerate exactly ONE internal line break, optionally followed by
+leading whitespace on the continuation — bounded deliberately (not an
+unlimited `*` repetition) since `PIIMaskingFormatter` masks one formatted
+log record at a time, and an unbounded pattern risks eating into unrelated
+content further down the same multi-line record.
+
+| Test case | Result |
+|---|---|
+| Exact reported case (`...SPLITAC\nROSSLINES123456789`) | PASS — fully masked |
+| Different split point + indented continuation (traceback-frame style) | PASS — fully masked, trailing legitimate text (`" rejected"`) preserved |
+| Regression: real multi-frame traceback (unrelated, not split) | PASS — unaffected |
+| Regression: two different secrets, same line | PASS — unaffected |
+
+### Bug B: bare digit-count matching both over-triggered AND corrupted text
+
+The original `_CARD_NUMBER_RE` (`\b(?:\d[ -]?){13,19}\b`) flagged ANY
+13-19-digit run as a card number, with no context check. Two consequences,
+found by testing ordinary log lines rather than only sensitive ones:
+
+```
+BEFORE (input):  Transaction id 4471088234567 processed in batch 15
+AFTER masking:   Transaction id *********4567processed in batch 15
+                                              ^^^^^^^^^^^^^^^^^^^^^
+                     false positive AND the space before "processed"
+                     got swallowed (the pattern's repetition unit allowed
+                     an optional trailing separator after the LAST digit)
+```
+
+**Fix:** `_CARD_CONTEXT_RE` now requires a real field-name context
+(`card`, `card_number`, `cc`, `pan`, `credit card`, `debit card`)
+immediately before the digit run — a bare long number is left alone. The
+digit-run sub-pattern was also restructured so separators only ever occur
+*between* digits, never trailing, which structurally eliminates the
+text-corruption mechanism (not just the false-positive rate).
+
+| Test case | Result |
+|---|---|
+| Original false positive (`Transaction id 4471...`) | PASS — left unchanged |
+| Original false positive (`Order ref 20241211-...`) | PASS — left unchanged |
+| New: `Invoice number 9988776655443 issued` | PASS — left unchanged |
+| New: `Tracking number: 1Z999AA10123456784` | PASS — left unchanged |
+| Regression: `card_number=4111111111111111` (real context) | PASS — still masked, prefix preserved |
+| Regression: `cc: 4111 1111 1111 1111` (real context) | PASS — still masked |
+| Corruption check: `card_number=...1111 was declined at checkout` | PASS — trailing text (`" was declined at checkout"`) intact |
+
+### Scope wording correction
+
+`docs/scope.md` originally said account-shaped identifiers are "masked in
+logs and output... regardless." A verification pass found this overclaimed:
+three committed files (`data/raw/transactions_raw.csv`,
+`data/processed/{duplicates_removed,rejected_rows}.csv`,
+`tests/fixtures/query_translation_cache.json`) contain unmasked account
+values, written directly (CSV writers, a Claude-response cache) rather than
+through the masking layer. Not a real security issue (100% synthetic data,
+no real accounts), but the wording was imprecise. Reworded in `docs/scope.md`
+to specify "runtime logs and error traces" precisely; full reasoning for why
+the files themselves aren't touched is in `docs/limitations.md`.
+
+Full test suite after both fixes: **178 passed** (8 new/updated tests in
+`tests/test_privacy.py` covering both bugs' exact cases plus new variants).
+
 ## Target check
 
 docs/metrics.md Phase 11 requirement: a concrete before/after masking

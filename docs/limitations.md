@@ -44,6 +44,40 @@ own guardrail language (e.g. hedging on projections that compound
 uncertainty over years, not months). Flagged as a candidate for a future
 phase rather than built as part of a bug fix.
 
+## PII masking covers runtime logs/error traces only, not committed source data or fixtures
+
+**What:** `src/finwise/privacy/` masks account identifiers, card numbers,
+SSNs, and API keys automatically in every log line and error trace written
+through `get_logger()`. It does not — and structurally cannot, since these
+files are never passed through the masking layer — cover data written
+directly to committed files: `data/raw/transactions_raw.csv`,
+`data/processed/duplicates_removed.csv`, `data/processed/rejected_rows.csv`
+(all contain the full `account` column in plaintext, e.g. `checking_4471`),
+and `tests/fixtures/query_translation_cache.json` (contains one cached
+Claude response with `credit_card_8823` embedded in its generated SQL and
+summary, because Claude needed the literal value to build/explain the
+query).
+
+**Why not fixed now:** all of this is 100% synthetic data — there are no
+real accounts to protect, and `docs/scope.md` already commits to synthetic-
+only data. Redacting these files would also break their purpose: they're
+meant to be directly inspectable/reproducible source artifacts (the raw
+dataset, dedup/rejection audit trails, a cost-saving API response cache),
+not runtime output. A verification pass on 2026-07-23 found this exposure
+and confirmed the original `docs/scope.md` wording ("masked in logs and
+output... regardless") overclaimed coverage — reworded there to say
+"runtime logs and error traces" precisely, rather than fixing the files
+themselves.
+
+**What a fix would look like, if ever needed** (e.g. if this project's data
+generator were ever pointed at real transaction data instead of synthetic):
+mask account identifiers in `scripts/generate_synthetic_data.py`'s and
+`scripts/build_database.py`'s CSV writers, and add a cache-entry sanitizer
+to `src/finwise/query_engine/translator.py`'s `save_cache()` that runs
+generated SQL/summaries through `mask_pii()` before persisting to disk —
+the same masking function already used for logs, applied to a second
+sink. Candidate for a future phase, not needed while data stays synthetic.
+
 ## Forecast scope check adds one live Claude call per FORECAST-routed message
 
 **What:** the Phase 10b fix for the horizon-detection gap moved from a

@@ -41,18 +41,45 @@ class TestMaskAccountIdentifier:
 
 
 class TestMaskCardNumbers:
-    def test_sixteen_digit_card_masked_except_last_four(self):
-        result = mask_card_numbers("4111111111111111")
-        assert result == "************1111"
+    """Requires real card/account context (a field name), not a bare
+    digit-count check -- see the module docstring and docs/phase11_results.md
+    for why: a bare-digit-count version flagged ordinary transaction/order
+    IDs as card numbers and corrupted surrounding text when it did."""
 
-    def test_spaced_card_number_masked(self):
-        result = mask_card_numbers("4111 1111 1111 1111")
+    def test_sixteen_digit_card_with_context_masked_except_last_four(self):
+        result = mask_card_numbers("card_number=4111111111111111")
+        assert result == "card_number=************1111"
+
+    def test_spaced_card_number_with_context_masked(self):
+        result = mask_card_numbers("cc: 4111 1111 1111 1111")
         assert "1111" in result
         assert "4111 1111 1111" not in result
 
     def test_short_number_not_masked(self):
         # A 4-digit store number shouldn't be treated as a card number.
         assert mask_card_numbers("store #4521") == "store #4521"
+
+    def test_bare_digit_run_with_no_context_not_masked(self):
+        """The core Bug 2 fix: no card/account keyword nearby -> untouched,
+        even though the digit count alone would have matched the old regex."""
+        assert mask_card_numbers("4111111111111111") == "4111111111111111"
+
+    def test_ordinary_transaction_id_not_masked(self):
+        text = "Transaction id 4471088234567 processed in batch 15"
+        assert mask_card_numbers(text) == text
+
+    def test_ordinary_order_reference_not_masked(self):
+        text = "Order ref 20241211-0034567-89"
+        assert mask_card_numbers(text) == text
+
+    def test_masking_a_card_number_does_not_corrupt_trailing_text(self):
+        """The original corruption bug: the old pattern's trailing optional
+        separator ate the space after the last digit, merging adjacent
+        words ('4567 processed' -> '4567processed'). Confirm fixed."""
+        text = "card_number=4111111111111111 was declined at checkout"
+        result = mask_card_numbers(text)
+        assert " was declined at checkout" in result
+        assert "4111111111111111" not in result
 
 
 class TestMaskSSN:
@@ -68,6 +95,32 @@ class TestMaskAPIKey:
         fake_key = "sk-ant-api03-FAKE1234567890abcdefFAKE"
         result = mask_api_key(f"Using key {fake_key} for request")
         assert fake_key not in result
+        assert "REDACTED" in result
+
+    def test_key_split_by_a_literal_newline_is_still_fully_masked(self):
+        """Bug 1 regression: a secret with a literal \\n embedded in the
+        middle (e.g. a wrapped exception message) used to leak the
+        fragment after the line break, since the character class doesn't
+        span newlines and the continuation has no 'sk-ant-' prefix to
+        re-trigger matching on its own."""
+        fake_key = "sk-ant-api03-SPLITACROSSLINES123456789"
+        part1, part2 = fake_key[:20], fake_key[20:]
+        text = f"leak: {part1}\n{part2}"
+        result = mask_api_key(text)
+        assert part2 not in result, f"fragment leaked: {result!r}"
+        assert "REDACTED" in result
+
+    def test_key_split_at_a_different_point_with_indented_continuation(self):
+        """A second newline-split variant: different split offset, and the
+        continuation line has leading whitespace (as a real traceback
+        frame would), to confirm the fix isn't narrowly tuned to one exact
+        split shape."""
+        fake_key = "sk-ant-api03-ANOTHERSECRETVALUE987654321"
+        part1, part2 = fake_key[:15], fake_key[15:]
+        text = f"auth error, key={part1}\n    {part2} rejected"
+        result = mask_api_key(text)
+        assert part2 not in result, f"fragment leaked: {result!r}"
+        assert " rejected" in result  # legitimate trailing text preserved
         assert "REDACTED" in result
 
 
@@ -199,3 +252,76 @@ class TestOrchestratorAnomalyLoggingIntegration:
         assert "checking_4471" not in content
         assert "credit_card_8823" not in content
         assert "account=checking_****" in content or "account=credit_card_****" in content
+
+
+class TestCoreModulesUseMaskedLogging:
+    """Follow-up verification (2026-07-23): audited which core modules used
+    get_logger() vs. plain print(). query_engine, categorizer, forecasting,
+    and router all now log through the masked logger -- this class proves
+    it end-to-end for each, not just that the import exists."""
+
+    def test_router_logs_every_routing_decision(self):
+        """Fulfills a Phase 1 commitment (docs/metrics.md: "Every routing
+        decision is logged for audit") that wasn't actually implemented
+        until this follow-up found the gap."""
+        from finwise.conversation.session import Session
+        from finwise.privacy.logging_config import LOG_FILE
+        from finwise.router.orchestrator import route_and_execute
+
+        route_and_execute(Session(), "Should I buy Tesla stock?")
+        content = LOG_FILE.read_text()
+        assert "finwise.routing: Routed message intent=OUT_OF_SCOPE" in content
+
+    def test_query_engine_logs_translation_with_masked_sql(self):
+        """The exact cached SQL found during the Task 1 audit
+        (WHERE account = 'credit_card_8823', see docs/phase11_results.md)
+        must appear masked when logged, even though it comes from a
+        pre-Phase-11 cache entry, not a fresh API call."""
+        from finwise.privacy.logging_config import LOG_FILE
+        from finwise.query_engine.engine import answer_question
+
+        answer_question("How many transactions do I have on my credit card account in 2024?")
+        content = LOG_FILE.read_text()
+        assert "credit_card_8823" not in content
+        assert "credit_card_****" in content
+
+    def test_query_engine_logs_sql_validation_failures(self, monkeypatch):
+        from pathlib import Path as _Path
+
+        from finwise.privacy.logging_config import LOG_FILE
+        from finwise.query_engine import engine as engine_module
+        from finwise.query_engine import translator as translator_module
+
+        # Force a translation that claims answerable=True but returns SQL
+        # that fails validation, without a live API call.
+        fake_cache = _Path("/tmp/finwise_test_validation_cache.json")
+        fake_cache.write_text(
+            '{"bogus question": {"answerable": true, "sql": "DROP TABLE transactions", '
+            '"interpreted_summary": "x", "refusal_reason": "", "alternative_data_offer": ""}}'
+        )
+        try:
+            answer = engine_module.answer_question("bogus question", cache_path=fake_cache)
+            assert not answer.answerable
+            assert answer.validation_error is not None
+            content = LOG_FILE.read_text()
+            assert "rejected by validator" in content
+        finally:
+            fake_cache.unlink(missing_ok=True)
+
+    def test_forecaster_logs_insufficient_history_refusal(self):
+        from finwise.forecasting.forecaster import forecast_series
+        from finwise.privacy.logging_config import LOG_FILE
+
+        forecast_series([100.0, 200.0])  # well below MIN_HISTORY_MONTHS
+        content = LOG_FILE.read_text()
+        assert "Forecast refused: only 2 month" in content
+
+    def test_forecaster_logs_successful_sarima_forecast(self):
+        from finwise.forecasting.forecaster import forecast_series
+        from finwise.privacy.logging_config import LOG_FILE
+
+        series = [5000 + 50 * i for i in range(20)]
+        result = forecast_series(series)
+        assert result.method_used == "sarima"
+        content = LOG_FILE.read_text()
+        assert "Forecast produced via sarima" in content

@@ -31,7 +31,10 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+from finwise.privacy.logging_config import get_logger
+
 MODEL = "claude-opus-4-8"
+_LOGGER = get_logger("finwise.router.forecast_scope")
 
 _SYSTEM_PROMPT = """\
 You check whether a forecast-related question can be answered by a simple \
@@ -122,7 +125,14 @@ def check_scope(
     if message not in cache:
         if client is None:
             client = _get_client()
-        cache[message] = _classify_once(client, message)
+        try:
+            cache[message] = _classify_once(client, message)
+        except Exception:
+            _LOGGER.exception("Forecast-scope classification API call failed for message=%r", message)
+            raise
         save_cache(cache, cache_path)
     d = cache[message]
+    _LOGGER.info(
+        "Forecast scope checked message=%r in_scope=%s", message, d["in_scope"]
+    )
     return ForecastScope(in_scope=d["in_scope"], limitation_reason=d["limitation_reason"])

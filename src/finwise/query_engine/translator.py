@@ -18,9 +18,11 @@ from pathlib import Path
 import anthropic
 from dotenv import load_dotenv
 
+from finwise.privacy.logging_config import get_logger
 from finwise.query_engine.schema_context import AS_OF_DATE, SCHEMA_DESCRIPTION
 
 MODEL = "claude-opus-4-8"
+_LOGGER = get_logger("finwise.query_engine")
 
 _SYSTEM_PROMPT = f"""\
 You translate natural-language questions about a user's personal transaction
@@ -146,12 +148,26 @@ def translate(
     client: anthropic.Anthropic | None = None,
 ) -> Translation:
     cache = load_cache(cache_path)
-    if question not in cache:
+    cache_hit = question in cache
+    if not cache_hit:
         if client is None:
             client = _get_client()
-        cache[question] = _translate_once(client, question)
+        try:
+            cache[question] = _translate_once(client, question)
+        except Exception:
+            _LOGGER.exception("Translation API call failed for question=%r", question)
+            raise
         save_cache(cache, cache_path)
     d = cache[question]
+    # Includes the generated SQL for a genuinely useful audit trail ("what
+    # did the system actually run"). Safe to log even though generated SQL
+    # can contain literal values like account identifiers (e.g. WHERE
+    # account = 'credit_card_8823') -- get_logger()'s masking filter/
+    # formatter applies to this line automatically, same as everywhere else.
+    _LOGGER.info(
+        "Translated question=%r answerable=%s cache_hit=%s sql=%r",
+        question, d["answerable"], cache_hit, d.get("sql", ""),
+    )
     return Translation(
         answerable=d["answerable"],
         sql=d["sql"],

@@ -79,6 +79,11 @@
     "resolution_type": "standalone",
     "resolved_question": "What's a reasonable amount to spend on groceries?"
   },
+  "(no prior turns -- this is the first message)\n---\ncan I retire in 15 years": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Can I retire in 15 years?"
+  },
   "Turn 1 user: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot understood this as: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot answered: Count of transactions in the Rent/Housing category from 2024-01-01 to 2024-12-31.: 12\n---\nAnd how many in 2023?": {
     "clarification_needed": "",
     "resolution_type": "followup_resolved",

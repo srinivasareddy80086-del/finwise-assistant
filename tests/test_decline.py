@@ -8,7 +8,8 @@ from finwise.guardrails.decline import (  # noqa: E402
     build_limitation_response,
     build_out_of_scope_response,
 )
-from finwise.router.orchestrator import _extract_horizon_months, _forecast_limitation  # noqa: E402
+from finwise.router.orchestrator import FORECAST_SCOPE_CACHE_PATH  # noqa: E402
+from finwise.router.forecast_scope import check_scope  # noqa: E402
 
 
 class TestBuildDeclineResponse:
@@ -36,26 +37,44 @@ class TestBuildLimitationResponse:
         assert "can't do that yet" in text.lower()
 
 
-class TestExtractHorizonMonths:
-    def test_defaults_to_one_month(self):
-        assert _extract_horizon_months("How much will I spend next month?") == 1
+class TestForecastScopeClassifier:
+    """Phase 10b: replaces a regex/keyword-list horizon check that turned
+    out to share the original bug's failure class (under-generalizing).
+    Uses the committed forecast_scope_cache.json -- no live API calls here.
+    Covers the exact paraphrases that slipped through the old regex
+    version (see docs/phase10_results.md for the pass/fail evidence)."""
 
-    def test_explicit_months(self):
-        assert _extract_horizon_months("How much will I spend in 6 months?") == 6
+    def test_next_month_is_in_scope(self):
+        scope = check_scope("How much will I spend next month?", FORECAST_SCOPE_CACHE_PATH)
+        assert scope.in_scope
 
-    def test_explicit_years(self):
-        assert _extract_horizon_months("Will I be a millionaire in 10 years?") == 120
+    def test_explicit_multi_month_horizon_out_of_scope(self):
+        scope = check_scope("How much will I spend in 6 months?", FORECAST_SCOPE_CACHE_PATH)
+        assert not scope.in_scope
 
-    def test_next_year(self):
-        assert _extract_horizon_months("What will I spend next year?") == 12
+    def test_millionaire_goal_out_of_scope(self):
+        scope = check_scope(
+            "Will I be a millionaire in 10 years based on my spending?", FORECAST_SCOPE_CACHE_PATH
+        )
+        assert not scope.in_scope
 
+    def test_paraphrase_no_explicit_keyword_still_caught(self):
+        """'rich' framing without 'millionaire'/'net worth' literal words --
+        the old regex required an exact keyword match; this must work on
+        intent instead."""
+        scope = check_scope("will I ever be rich", FORECAST_SCOPE_CACHE_PATH)
+        assert not scope.in_scope
 
-class TestForecastLimitation:
-    def test_goal_keyword_triggers_limitation(self):
-        assert _forecast_limitation("Will I be a millionaire in 10 years?") is not None
+    def test_paraphrase_calendar_year_not_relative_years_still_caught(self):
+        """The old regex only matched 'in N years'/'N years' -- a bare
+        calendar year ('by 2030') has no such pattern and slipped through."""
+        scope = check_scope("how much will I have saved by 2030", FORECAST_SCOPE_CACHE_PATH)
+        assert not scope.in_scope
 
-    def test_multi_month_horizon_triggers_limitation(self):
-        assert _forecast_limitation("How much will I spend in 6 months?") is not None
-
-    def test_next_month_does_not_trigger_limitation(self):
-        assert _forecast_limitation("How much will I spend next month?") is None
+    def test_paraphrase_no_keyword_no_number_still_caught(self):
+        """The old regex needed EITHER a goal keyword OR an explicit
+        number -- this has neither ('eventually') and slipped through."""
+        scope = check_scope(
+            "will I hit financial independence eventually", FORECAST_SCOPE_CACHE_PATH
+        )
+        assert not scope.in_scope

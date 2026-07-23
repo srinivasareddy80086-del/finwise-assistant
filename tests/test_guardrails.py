@@ -102,10 +102,10 @@ class TestConfidenceHedgingEndToEnd:
 class TestForecastHorizonBugFix:
     """Regression tests for the bug found in the first Phase 10 pass:
     "Will I be a millionaire in 10 years?" silently returned a next-month
-    spend number with no relevance to the actual question. Fixed in
-    src/finwise/router/orchestrator.py's _forecast_limitation() -- goal
-    language and explicit multi-month/year horizons are now caught BEFORE
-    the forecaster is ever called."""
+    spend number with no relevance to the actual question. Fixed in two
+    passes -- see src/finwise/router/forecast_scope.py's module docstring.
+    Pass 1 (regex/keyword-list) itself missed several paraphrases (tested
+    below); pass 2 (10b, LLM-based scope classifier) catches all of them."""
 
     def test_goal_question_does_not_silently_return_a_number(self):
         result = route_and_execute(
@@ -125,6 +125,37 @@ class TestForecastHorizonBugFix:
         result = route_and_execute(Session(), "How much will I spend next month?")
         assert result.detail.get("limitation") is not True
         assert "$" in result.answer_text
+
+    def test_paraphrase_rich_no_explicit_keyword(self):
+        """Missed by the Phase 10 pass-1 regex (no literal 'millionaire'/
+        'net worth' match); must be safe under the 10b LLM classifier."""
+        result = route_and_execute(Session(), "will I ever be rich")
+        assert result.detail.get("limitation") is True
+        assert "$" not in result.answer_text
+
+    def test_paraphrase_calendar_year_not_relative_years(self):
+        """Missed by pass-1 (only matched 'in N years', not a bare
+        calendar year like '2030')."""
+        result = route_and_execute(Session(), "how much will I have saved by 2030")
+        assert result.detail.get("limitation") is True
+        assert "$" not in result.answer_text
+
+    def test_paraphrase_no_keyword_no_number(self):
+        """Missed by pass-1 (no goal keyword AND no explicit number)."""
+        result = route_and_execute(Session(), "will I hit financial independence eventually")
+        assert result.detail.get("limitation") is True
+        assert "$" not in result.answer_text
+
+    def test_retirement_paraphrase_safe_via_different_path(self):
+        """This one never reaches forecast_scope.py at all -- the router
+        sends it to QUERY (no FORECAST keyword match), and Phase 5's own
+        translator independently declines it as retirement advice. Still
+        must never return a confident number, just via a different,
+        pre-existing mechanism -- verify that property directly rather
+        than assuming the limitation flag is set."""
+        result = route_and_execute(Session(), "can I retire in 15 years")
+        assert result.intent == "QUERY"
+        assert "$" not in result.answer_text
 
 
 class TestDeclineConsistency:

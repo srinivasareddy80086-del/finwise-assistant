@@ -135,20 +135,33 @@ def main() -> None:
     lines += [
         "## Fixed since the first Phase 10 pass",
         "",
-        "Two issues were found in the first version of this report and fixed (with regression "
-        "tests added to the frozen eval set) rather than left as documented gaps:",
+        "Two issues were found in the first version of this report. Both were fixed, and the "
+        "horizon fix itself needed a SECOND pass (10b) after its first version turned out to "
+        "share the same flaw as the bug it was fixing:",
         "",
-        "- **Forecast horizon bug (FIXED).** \"Will I be a millionaire in 10 years based on my "
-        "spending?\" used to route to FORECAST and silently return a next-month spend number "
-        "($8,196.42) with no relevance to the actual question -- Phase 7's forecaster has no "
-        "concept of a variable horizon, it always projects exactly 1 step ahead. Fixed with a "
-        "minimal, deliberately narrow change in `src/finwise/router/orchestrator.py`: goal-"
-        "language (\"millionaire\", \"net worth\", \"retire\") and explicit multi-month/year "
-        "horizons are now detected BEFORE calling the forecaster, returning an explicit "
-        "\"I can't do that yet\" limitation message instead. A real multi-year/goal-projection "
-        "forecaster is NOT built here -- that's a separate capability with its own assumptions "
-        "and guardrail language, flagged as a candidate for a future phase rather than built "
-        "as part of this fix.",
+        "- **Forecast horizon bug (FIXED, in two passes).** \"Will I be a millionaire in 10 "
+        "years based on my spending?\" used to route to FORECAST and silently return a "
+        "next-month spend number ($8,196.42) with no relevance to the actual question -- "
+        "Phase 7's forecaster has no concept of a variable horizon, it always projects "
+        "exactly 1 step ahead.\n"
+        "  - *Pass 1:* a regex/keyword-list check (goal words like \"millionaire\"/\"retire\", "
+        "\"in N months/years\" patterns) in `src/finwise/router/orchestrator.py`. Verification "
+        "against 4 paraphrases found this was the SAME failure class as the original bug -- "
+        "under-generalizing, not solved: \"how much will I have saved by 2030\" (a calendar "
+        "year, not \"in N years\") and \"will I hit financial independence eventually\" (no "
+        "keyword, no number) both slipped straight through and still reached the forecaster.\n"
+        "  - *Pass 2 (10b):* replaced the regex approach entirely with an LLM-based scope "
+        "check, `src/finwise/router/forecast_scope.py` -- Claude judges whether the request's "
+        "INTENT is within a 1-month projection, the same structured-decision pattern Phase 5's "
+        "translator already uses for answerable=false. All 4 previously-missed paraphrases "
+        "now correctly hedge. One more paraphrase (\"can I retire in 15 years\") turned out to "
+        "never reach this classifier at all -- the router sends it to QUERY instead of "
+        "FORECAST (it matches no FORECAST keyword), and Phase 5's own translator independently "
+        "declines it as retirement advice. Still safe (never a confident number), just via a "
+        "different, pre-existing mechanism -- verified explicitly, not assumed.\n"
+        "  - A real multi-year/goal-projection forecaster is still NOT built -- that remains a "
+        "separate capability with its own assumptions and guardrail language, flagged as a "
+        "candidate for a future phase.",
         "- **Inconsistent decline phrasing (FIXED).** Some of Phase 5's subjective-question "
         "declines offered to compute the underlying data (\"I can, however, report your "
         "grocery spending totals\"), some didn't -- purely because that phrasing was left to "
@@ -156,7 +169,10 @@ def main() -> None:
         "always-populated `alternative_data_offer` field to the translator's output and "
         "routing every decline message through one shared function, "
         "`src/finwise/guardrails/decline.py::build_decline_response()` -- consistency now "
-        "lives in code, not in hoping a prompt is followed the same way every time.",
+        "lives in code, not in hoping a prompt is followed the same way every time. Note: "
+        "*which* declines get an offer vs. not is still entirely an LLM judgment call with no "
+        "code-side check that the offered data actually exists -- deferred, see "
+        "`docs/limitations.md`.",
         "",
         "## Target check",
         "",

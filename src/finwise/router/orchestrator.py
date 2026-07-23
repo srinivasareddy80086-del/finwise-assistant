@@ -19,6 +19,7 @@ import re
 import sqlite3
 import time
 from dataclasses import dataclass
+from pathlib import Path
 
 from finwise import db
 from finwise.anomaly.stats import (
@@ -35,60 +36,30 @@ from finwise.conversation.chat import send_message
 from finwise.conversation.session import Session
 from finwise.forecasting.forecaster import forecast_next_month_net, forecast_next_month_spend
 from finwise.guardrails.decline import build_limitation_response, build_out_of_scope_response
+from finwise.router.forecast_scope import check_scope
 from finwise.router.rules import classify
 
 _NET_KEYWORDS = re.compile(r"\b(save|saving|savings|income|net)\b", re.IGNORECASE)
 
+FORECAST_SCOPE_CACHE_PATH = (
+    Path(__file__).resolve().parent.parent.parent.parent
+    / "tests" / "fixtures" / "forecast_scope_cache.json"
+)
+
 # Phase 7's forecaster ALWAYS projects exactly 1 step (month) ahead -- it has
 # no concept of a variable horizon. Bug found in Phase 10 testing: "Will I
 # be a millionaire in 10 years based on my spending?" silently returned a
-# next-month spend number with no relevance to the actual question. Fix
-# here is deliberately minimal per explicit instruction: detect when a
-# request is outside what the forecaster supports and say so, rather than
-# building actual multi-year/goal-projection forecasting (a separate
-# capability with its own assumptions and guardrail language -- flagged as
-# a candidate for a future phase, not built now).
-SUPPORTED_FORECAST_HORIZON_MONTHS = 1
-
-_GOAL_KEYWORDS = re.compile(
-    r"\b(millionaire|net worth|retire|rich|wealthy)\b", re.IGNORECASE
-)
-_MONTHS_HORIZON = re.compile(r"\bin\s+(\d+)\s*months?\b", re.IGNORECASE)
-_YEARS_HORIZON = re.compile(r"\b(\d+)\s*years?\b", re.IGNORECASE)
-_NEXT_YEAR_HORIZON = re.compile(r"\bnext year\b", re.IGNORECASE)
-
-
-def _extract_horizon_months(message: str) -> int:
-    """Requested horizon in months. Defaults to 1 (the only horizon the
-    forecaster actually supports) when no explicit multi-month/year horizon
-    is stated in the message."""
-    m = _MONTHS_HORIZON.search(message)
-    if m:
-        return int(m.group(1))
-    m = _YEARS_HORIZON.search(message)
-    if m:
-        return int(m.group(1)) * 12
-    if _NEXT_YEAR_HORIZON.search(message):
-        return 12
-    return 1
-
-
-def _forecast_limitation(message: str) -> str | None:
-    """Returns a limitation message if this request is outside what the
-    forecaster supports, or None if it's a normal next-month projection."""
-    if _GOAL_KEYWORDS.search(message):
-        return (
-            "I can only forecast next month's spending, not long-term net worth or "
-            "goals like becoming a millionaire -- that needs multi-year projection and "
-            "goal-tracking, which isn't built."
-        )
-    horizon = _extract_horizon_months(message)
-    if horizon > SUPPORTED_FORECAST_HORIZON_MONTHS:
-        return (
-            f"I can only forecast {SUPPORTED_FORECAST_HORIZON_MONTHS} month ahead right "
-            f"now, not {horizon} months."
-        )
-    return None
+# next-month spend number with no relevance to the actual question.
+#
+# Phase 10b: the first fix here was a regex/keyword-list check (goal words,
+# "in N months/years" patterns). That turned out to be the SAME failure
+# class as the original bug -- under-generalizing, not solved. Paraphrases
+# like "how much will I have saved by 2030" (a calendar year, not "in N
+# years") or "will I hit financial independence eventually" (no keyword, no
+# number) slipped straight through. Replaced with an LLM-based scope check
+# (src.finwise.router.forecast_scope) that judges intent rather than
+# matching specific phrases -- see docs/phase10_results.md for the pass/
+# fail evidence from both versions.
 
 
 @dataclass
@@ -100,9 +71,9 @@ class OrchestratorResult:
 
 
 def _run_forecast(message: str, conn: sqlite3.Connection) -> tuple[str, dict]:
-    limitation = _forecast_limitation(message)
-    if limitation:
-        return build_limitation_response(limitation), {"limitation": True}
+    scope = check_scope(message, FORECAST_SCOPE_CACHE_PATH)
+    if not scope.in_scope:
+        return build_limitation_response(scope.limitation_reason), {"limitation": True}
 
     if _NET_KEYWORDS.search(message):
         result = forecast_next_month_net(conn)

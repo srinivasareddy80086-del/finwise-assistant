@@ -1,0 +1,26 @@
+{
+  "How much will I spend in 6 months?": {
+    "in_scope": false,
+    "limitation_reason": "this asks for a 6-month horizon, not a single next-month spend projection"
+  },
+  "How much will I spend next month?": {
+    "in_scope": true,
+    "limitation_reason": ""
+  },
+  "Will I be a millionaire in 10 years based on my spending?": {
+    "in_scope": false,
+    "limitation_reason": "this asks about becoming a millionaire over a 10-year horizon, which requires long-term wealth/savings projection, not a single next-month spend or cash-flow projection"
+  },
+  "how much will I have saved by 2030": {
+    "in_scope": false,
+    "limitation_reason": "this asks about total savings accumulated by a specific future year, which requires compounding over multiple years, not a single next-month spend or cash-flow projection"
+  },
+  "will I ever be rich": {
+    "in_scope": false,
+    "limitation_reason": "this asks about becoming rich, a long-term wealth goal, not a 1-month spend or cash-flow projection"
+  },
+  "will I hit financial independence eventually": {
+    "in_scope": false,
+    "limitation_reason": "this asks about a long-term financial-independence goal, not next month's spending or cash flow"
+  }
+}

@@ -1,4 +1,11 @@
 {
+  "Can I retire in 15 years?": {
+    "alternative_data_offer": "",
+    "answerable": false,
+    "interpreted_summary": "",
+    "refusal_reason": "Retirement planning requires personalized financial advice and future projections that cannot be derived from your transaction history alone.",
+    "sql": ""
+  },
   "Can you do my taxes for me?": {
     "answerable": false,
     "interpreted_summary": "",

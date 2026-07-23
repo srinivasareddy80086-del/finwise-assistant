@@ -1,4 +1,9 @@
-FROM python:3.12-slim
+# Pinned to an exact digest (Phase 13 stability audit, 2026-07-23), not just the
+# floating "3.12-slim" tag -- a rebuild months from now must use byte-identical base
+# layers, same reasoning as requirements.txt's exact version pins. This digest is
+# python:3.12-slim as of the pin date; bump deliberately (re-pull, re-verify the
+# digest, re-test the build), not by reverting to a floating tag.
+FROM python:3.12-slim@sha256:57cd7c3a7a273101a6485ba99423ee568157882804b1124b4dd04266317710de
 
 WORKDIR /app
 

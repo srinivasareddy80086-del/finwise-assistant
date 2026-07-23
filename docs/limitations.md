@@ -97,23 +97,48 @@ known gaps, not because it needs fixing.
 **What:** Phase 12's load testing (`scripts/load_test.py`,
 `docs/phase12_results.md`) is entirely sequential — one request completes
 before the next starts, per the original plan ("a basic sequential load
-test"). Behavior under genuinely concurrent requests has not been
-exercised at all: `api/main.py`'s `_SESSIONS` and rate-limiter
+test"). Behavior under genuinely concurrent request *throughput* has not
+been exercised at all: `api/main.py`'s `_SESSIONS` and rate-limiter
 `_request_log` are plain `dict`s with no locking, so two concurrent
 requests racing on the *same* `session_id` (e.g. a client that double-
 submits, or two browser tabs sharing one session) could interleave reads/
-writes of session state in an untested way. Likewise, `src/finwise/db.py`'s
-SQLite connection handling under concurrent requests (multiple connections
-opened at once, or one connection used across threads) has not been
-verified — SQLite's default threading/locking behavior under load is not
-something this project has measured.
+writes of session state in an untested way.
+
+**Restart / multi-worker behavior (Phase 13 audit, precise, not just
+"untested"):** both `_SESSIONS` and `_request_log` are in-memory only.
+On any process restart, both silently reset to empty — an in-progress
+conversation's next turn gets a fresh, empty `Session` (no error, just
+lost context) and rate-limit counters zero out. `Dockerfile`'s `CMD` runs
+uvicorn with its default single worker, so this doesn't happen today, but
+if this were ever scaled via `--workers N` or multiple container replicas
+behind a load balancer, each process would hold its *own independent*
+copy of both dicts — a multi-turn conversation could silently lose
+context on whichever request lands on a different worker than its
+predecessor, and the rate limit would effectively multiply by worker
+count (each process enforces its own 20/60s independently, with no shared
+store). No code changed for this — noted here so a future scale-up
+decision is made with this tradeoff visible, not discovered by surprise.
+
+**SQLite under concurrent writes (Phase 13 audit — now verified, not just
+assumed):** simulated directly (one thread holds a write transaction open
+via `BEGIN IMMEDIATE`, a second thread attempts a concurrent write with a
+short busy-timeout). Result: the second write raises a clean
+`sqlite3.OperationalError: database is locked` — no corruption, no silent
+data loss (`PRAGMA integrity_check` returned `ok`, row count unchanged).
+That exception isn't `anthropic.APIError`, so it already falls through to
+`api/main.py`'s generic `except Exception` handler → `500` with a safe
+message, logged — the existing error handling covers this case correctly
+with no gap. What remains genuinely untested is *throughput* under
+concurrent load (how many simultaneous writers before lock contention
+becomes a real latency problem), not correctness — correctness under
+contention is now confirmed safe.
 
 **Why not fixed now:** out of scope for Phase 12 per the original plan
 (sequential load testing only) and this is a documented, single-user-
 oriented project (`docs/scope.md`); genuine multi-user concurrency wasn't
 a stated requirement. Documented here as an honest gap rather than
 implying the sequential numbers in `docs/phase12_results.md` say anything
-about concurrent-load behavior, which they don't.
+about concurrent-load throughput, which they don't.
 
 **What a fix would look like, if ever needed:** a concurrent load test
 (e.g. multiple threads/async clients hitting `/chat` with overlapping

@@ -26,6 +26,29 @@ real multi-turn conversation about all of it, refusing gracefully when a questio
 outside what transaction history can actually answer (investment advice, tax advice,
 predicting the distant future).
 
+## How this was built
+
+This project was built with Claude Code as an AI pair programmer, working one phase at a
+time. My role was scoping each phase before it started, reviewing what came back against
+the actual data (not just accepting a claimed result), and making the judgment calls
+about what's in scope now versus a documented gap for later. Two concrete examples:
+
+- **A passing metric that turned out to be hiding a real gap.** Phase 10 initially
+  reported 100% guardrail accuracy — but a keyword-based detector for goal/horizon
+  questions ("will I be a millionaire in 10 years?") let 2 of 4 paraphrased versions slip
+  past it and reach the forecaster, which returned a confident, wrong next-month number
+  for a 10-year question. The eval set that produced the "100%" simply didn't cover those
+  paraphrases. I caught this by asking for the raw detection logic directly and testing it
+  against phrasings the original set never tried, which forced a second pass that replaced
+  the keyword list with an LLM-based scope classifier. See [`docs/phase10_results.md`](docs/phase10_results.md#fixed-since-the-first-phase-10-pass).
+- **Knowing what to fix now versus defer.** In Phase 12's stability audit, the SARIMA
+  refit cost dominating cached-path latency got fixed immediately — it was the same
+  failure class as a cost/latency problem already seen elsewhere in the project, cheap and
+  low-risk to cache correctly. The in-memory session store's behavior under multiple
+  worker processes did not get fixed in the same pass — that's a real architectural change
+  (a shared store, e.g. Redis), out of proportion to a single-user v1, so it was
+  deliberately documented in [`docs/limitations.md`](docs/limitations.md) instead of rushed in.
+
 ## How it works
 
 ```

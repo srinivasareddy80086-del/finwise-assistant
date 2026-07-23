@@ -1,0 +1,94 @@
+"""
+Phase 5 — single entry point: NL question -> answer.
+
+Pipeline: translate (Claude) -> validate (sqlglot, never trust generated SQL)
+-> execute (SQLite) -> format (deterministic). Every stage's intermediate
+output is kept on the returned QueryAnswer so callers (tests, the eventual
+chat API) can show the interpreted query/timeframe alongside the answer --
+per the project plan's explicit failure-mode warning, hiding the
+interpreted query is how silently-wrong answers go unnoticed.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import anthropic
+
+from finwise import db
+from finwise.query_engine import executor, translator
+from finwise.query_engine.validator import SQLValidationError, validate_sql
+
+DEFAULT_CACHE_PATH = (
+    Path(__file__).resolve().parent.parent.parent.parent
+    / "tests" / "fixtures" / "query_translation_cache.json"
+)
+
+
+@dataclass
+class QueryAnswer:
+    question: str
+    answerable: bool
+    interpreted_summary: str
+    sql: str | None            # the validated, executed SQL (None if refused/rejected)
+    raw_sql: str                # exactly what Claude produced, before validation
+    answer_text: str
+    refusal_reason: str | None
+    validation_error: str | None
+    columns: list[str] | None = None   # raw result shape, for programmatic scoring
+    rows: list[tuple] | None = None    # (answer_text is for humans; this is for tests)
+
+
+def answer_question(
+    question: str,
+    cache_path: Path = DEFAULT_CACHE_PATH,
+    db_path=db.DEFAULT_DB_PATH,
+    client: anthropic.Anthropic | None = None,
+) -> QueryAnswer:
+    t = translator.translate(question, cache_path, client=client)
+
+    if not t.answerable:
+        return QueryAnswer(
+            question=question,
+            answerable=False,
+            interpreted_summary=t.interpreted_summary,
+            sql=None,
+            raw_sql=t.sql,
+            answer_text=f"I can't help with that: {t.refusal_reason}",
+            refusal_reason=t.refusal_reason,
+            validation_error=None,
+        )
+
+    try:
+        safe_sql = validate_sql(t.sql)
+    except SQLValidationError as e:
+        # The model claimed this was answerable but produced SQL that fails
+        # safety validation -- never execute it. Surface as a clear failure,
+        # not a hallucinated number.
+        return QueryAnswer(
+            question=question,
+            answerable=False,
+            interpreted_summary=t.interpreted_summary,
+            sql=None,
+            raw_sql=t.sql,
+            answer_text="I wasn't able to safely answer that question.",
+            refusal_reason=None,
+            validation_error=str(e),
+        )
+
+    result = executor.execute(safe_sql, db_path=db_path)
+    answer_text = executor.format_answer(t.interpreted_summary, result)
+
+    return QueryAnswer(
+        question=question,
+        answerable=True,
+        interpreted_summary=t.interpreted_summary,
+        sql=safe_sql,
+        raw_sql=t.sql,
+        answer_text=answer_text,
+        refusal_reason=None,
+        validation_error=None,
+        columns=result.columns,
+        rows=result.rows,
+    )

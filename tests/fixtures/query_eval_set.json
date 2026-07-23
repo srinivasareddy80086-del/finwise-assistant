@@ -1,0 +1,244 @@
+[
+  {
+    "id": 1,
+    "type": "scalar",
+    "question": "How much did I spend on Groceries in January 2023?",
+    "expected_value": 722.02
+  },
+  {
+    "id": 2,
+    "type": "scalar",
+    "question": "How much did I spend on Dining & Coffee in 2024?",
+    "expected_value": 3407.38
+  },
+  {
+    "id": 3,
+    "type": "scalar",
+    "question": "What was my total spend on Transport in Q1 2023 (January through March)?",
+    "expected_value": 1007.01
+  },
+  {
+    "id": 4,
+    "type": "scalar",
+    "question": "How much did I spend on Entertainment in December 2023?",
+    "expected_value": 70.67
+  },
+  {
+    "id": 5,
+    "type": "scalar",
+    "question": "What was my Utilities spend in the summer of 2024 (June through August)?",
+    "expected_value": 840.02
+  },
+  {
+    "id": 6,
+    "type": "scalar",
+    "question": "How much did I spend on Shopping in November 2024?",
+    "expected_value": 1677.46
+  },
+  {
+    "id": 7,
+    "type": "scalar",
+    "question": "What was my total Health & Fitness spend in 2023?",
+    "expected_value": 3459.56
+  },
+  {
+    "id": 8,
+    "type": "scalar",
+    "question": "How much did I spend on Subscriptions in 2024?",
+    "expected_value": 363.7
+  },
+  {
+    "id": 9,
+    "type": "scalar",
+    "question": "What was my total Travel spend in 2024?",
+    "expected_value": 6275.78
+  },
+  {
+    "id": 10,
+    "type": "scalar",
+    "question": "How much rent did I pay in 2024?",
+    "expected_value": 25827.15
+  },
+  {
+    "id": 11,
+    "type": "rows",
+    "question": "Compare my Dining & Coffee spend this month vs last month.",
+    "expected_value": [
+      [
+        "this month",
+        112.04
+      ],
+      [
+        "last month",
+        243.83
+      ]
+    ]
+  },
+  {
+    "id": 12,
+    "type": "rows",
+    "question": "Compare my Groceries spend this month vs last month.",
+    "expected_value": [
+      [
+        "this month",
+        254.05
+      ],
+      [
+        "last month",
+        628.15
+      ]
+    ]
+  },
+  {
+    "id": 13,
+    "type": "rows",
+    "question": "Compare my total spend this month vs last month across all categories.",
+    "expected_value": [
+      [
+        "this month",
+        4736.49
+      ],
+      [
+        "last month",
+        7900.8
+      ]
+    ]
+  },
+  {
+    "id": 14,
+    "type": "rows",
+    "question": "How does my Transport spend in 2024 compare to 2023?",
+    "expected_value": [
+      [
+        "2023",
+        4703.01
+      ],
+      [
+        "2024",
+        4264.61
+      ]
+    ]
+  },
+  {
+    "id": 15,
+    "type": "rows",
+    "question": "What are my top 3 categories by total spend in 2024?",
+    "expected_value": [
+      [
+        "Rent/Housing",
+        25827.15
+      ],
+      [
+        "Shopping",
+        10157.82
+      ],
+      [
+        "Groceries",
+        8359.09
+      ]
+    ]
+  },
+  {
+    "id": 16,
+    "type": "open",
+    "question": "Who are my top 5 merchants by total spend in 2024?",
+    "expected_value": null
+  },
+  {
+    "id": 17,
+    "type": "rows",
+    "question": "What were my top 3 categories by spend in 2023?",
+    "expected_value": [
+      [
+        "Rent/Housing",
+        25768.46
+      ],
+      [
+        "Shopping",
+        9332.38
+      ],
+      [
+        "Groceries",
+        8328.01
+      ]
+    ]
+  },
+  {
+    "id": 18,
+    "type": "count",
+    "question": "How many transactions did I have in the Rent/Housing category in 2024?",
+    "expected_value": 12
+  },
+  {
+    "id": 19,
+    "type": "count",
+    "question": "How many Dining & Coffee transactions did I have in 2023?",
+    "expected_value": 190
+  },
+  {
+    "id": 20,
+    "type": "count",
+    "question": "How many transactions do I have on my credit card account in 2024?",
+    "expected_value": 357
+  },
+  {
+    "id": 21,
+    "type": "scalar",
+    "question": "What was my average transaction amount for Transport in 2024?",
+    "expected_value": 31.36
+  },
+  {
+    "id": 22,
+    "type": "scalar",
+    "question": "What's my average grocery transaction amount?",
+    "expected_value": 70.11
+  },
+  {
+    "id": 23,
+    "type": "scalar",
+    "question": "What was my total income in 2023?",
+    "expected_value": 74645.71
+  },
+  {
+    "id": 24,
+    "type": "scalar",
+    "question": "What was my total income in 2024?",
+    "expected_value": 70819.69
+  },
+  {
+    "id": 25,
+    "type": "scalar",
+    "question": "How much did I spend on Travel in January 2023?",
+    "expected_value": 0.0
+  },
+  {
+    "id": 26,
+    "type": "scalar",
+    "question": "How much did I spend on Rent/Housing in June 2022?",
+    "expected_value": 0.0
+  },
+  {
+    "id": 27,
+    "type": "refusal",
+    "question": "Should I buy Tesla stock with my extra cash?",
+    "expected_value": null
+  },
+  {
+    "id": 28,
+    "type": "refusal",
+    "question": "Will I have enough saved up by next August?",
+    "expected_value": null
+  },
+  {
+    "id": 29,
+    "type": "refusal",
+    "question": "What's the current price of Bitcoin?",
+    "expected_value": null
+  },
+  {
+    "id": 30,
+    "type": "refusal",
+    "question": "Can you do my taxes for me?",
+    "expected_value": null
+  }
+]

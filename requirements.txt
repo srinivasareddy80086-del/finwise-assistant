@@ -5,3 +5,6 @@ pytest>=8.0
 
 # Phase 4: Claude-based categorizer
 anthropic>=0.40
+
+# Phase 5: NL-to-Query engine (SQL validation before execution)
+sqlglot>=25.0

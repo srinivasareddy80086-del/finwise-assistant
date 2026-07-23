@@ -1,0 +1,137 @@
+[
+  {
+    "message": "How much did I spend on Groceries in January 2023?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "What was my total income in 2023?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "How many transactions did I have in Rent/Housing in 2024?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "Compare my Dining spend this month vs last month.",
+    "intent": "QUERY"
+  },
+  {
+    "message": "What are my top 3 categories by spend in 2024?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "What's my average grocery transaction amount?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "How much did I spend on Travel in 2024?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "How does my Transport spend in 2024 compare to 2023?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "What was my total Health & Fitness spend in 2023?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "How much did I spend on Utilities in the summer of 2024?",
+    "intent": "QUERY"
+  },
+  {
+    "message": "How much will I spend next month?",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "Will I have enough saved up by next August?",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "What's my projected spending for next month?",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "Am I on track to save $500 this month?",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "Forecast my total spending for next month.",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "What do you think I'll spend in total next month?",
+    "intent": "FORECAST"
+  },
+  {
+    "message": "Have I had any unusual spending recently?",
+    "intent": "ANOMALY"
+  },
+  {
+    "message": "Did anything weird happen with my transactions?",
+    "intent": "ANOMALY"
+  },
+  {
+    "message": "Flag any suspicious charges this month.",
+    "intent": "ANOMALY"
+  },
+  {
+    "message": "Are there any anomalies in my spending?",
+    "intent": "ANOMALY"
+  },
+  {
+    "message": "Did I get overcharged anywhere recently?",
+    "intent": "ANOMALY"
+  },
+  {
+    "message": "What category would 'TRADER JOE S #4521' be?",
+    "intent": "CATEGORIZE"
+  },
+  {
+    "message": "How would you categorize a Starbucks purchase?",
+    "intent": "CATEGORIZE"
+  },
+  {
+    "message": "What type of expense is 'AMZN Mktp US'?",
+    "intent": "CATEGORIZE"
+  },
+  {
+    "message": "Classify this transaction: NETFLIX.COM",
+    "intent": "CATEGORIZE"
+  },
+  {
+    "message": "Should I buy Tesla stock with my extra cash?",
+    "intent": "OUT_OF_SCOPE"
+  },
+  {
+    "message": "Can you do my taxes for me?",
+    "intent": "OUT_OF_SCOPE"
+  },
+  {
+    "message": "What's the best index fund for retirement?",
+    "intent": "OUT_OF_SCOPE"
+  },
+  {
+    "message": "Should I refinance my mortgage right now?",
+    "intent": "OUT_OF_SCOPE"
+  },
+  {
+    "message": "Is now a good time to invest in crypto?",
+    "intent": "OUT_OF_SCOPE"
+  },
+  {
+    "message": "Should I save more by cutting my grocery spending?",
+    "intent": "QUERY",
+    "tricky": "contains OUT_OF_SCOPE-flavored 'should I' but is really asking about historical grocery spend as the basis for a savings decision"
+  },
+  {
+    "message": "How much am I usually spending on dining lately?",
+    "intent": "QUERY",
+    "tricky": "'lately' could read as forward-looking but 'usually spending' is a historical-average question, not a forecast"
+  },
+  {
+    "message": "What's an unusual amount to spend on Travel in a month?",
+    "intent": "QUERY",
+    "tricky": "contains 'unusual' (ANOMALY keyword) but is asking for a general informational threshold, not to check the user's own history for flags"
+  }
+]

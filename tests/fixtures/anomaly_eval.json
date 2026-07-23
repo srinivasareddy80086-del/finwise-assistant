@@ -1,0 +1,144 @@
+{
+  "transaction_anomalies": [
+    {
+      "category": "Groceries",
+      "amount": 360.93,
+      "date": "2024-05-04",
+      "target_z": 9.87
+    },
+    {
+      "category": "Groceries",
+      "amount": 384.09,
+      "date": "2024-06-28",
+      "target_z": 10.65
+    },
+    {
+      "category": "Groceries",
+      "amount": 338.49,
+      "date": "2024-09-11",
+      "target_z": 9.12
+    },
+    {
+      "category": "Utilities",
+      "amount": 332.13,
+      "date": "2024-02-20",
+      "target_z": 9.15
+    },
+    {
+      "category": "Entertainment",
+      "amount": 212.66,
+      "date": "2024-12-15",
+      "target_z": 8.49
+    },
+    {
+      "category": "Dining & Coffee",
+      "amount": 188.4,
+      "date": "2023-11-05",
+      "target_z": 14.34
+    },
+    {
+      "category": "Transport",
+      "amount": 255.58,
+      "date": "2023-05-14",
+      "target_z": 13.53
+    },
+    {
+      "category": "Subscriptions",
+      "amount": 62.77,
+      "date": "2024-01-25",
+      "target_z": 11.34
+    },
+    {
+      "category": "Rent/Housing",
+      "amount": 2485.41,
+      "date": "2024-04-27",
+      "target_z": 10.4
+    },
+    {
+      "category": "Subscriptions",
+      "amount": 67.84,
+      "date": "2024-01-13",
+      "target_z": 12.47
+    },
+    {
+      "category": "Other",
+      "amount": 466.42,
+      "date": "2024-09-22",
+      "target_z": 11.59
+    },
+    {
+      "category": "Entertainment",
+      "amount": 258.41,
+      "date": "2023-11-06",
+      "target_z": 10.62
+    },
+    {
+      "category": "Dining & Coffee",
+      "amount": 189.09,
+      "date": "2024-03-11",
+      "target_z": 14.4
+    },
+    {
+      "category": "Shopping",
+      "amount": 802.41,
+      "date": "2023-12-15",
+      "target_z": 11.88
+    },
+    {
+      "category": "Entertainment",
+      "amount": 288.24,
+      "date": "2024-01-07",
+      "target_z": 12.01
+    }
+  ],
+  "month_anomalies": [
+    {
+      "category": "Subscriptions",
+      "month": "2023-03",
+      "total": 108.33,
+      "target_z": 13.82
+    },
+    {
+      "category": "Shopping",
+      "month": "2023-01",
+      "total": 4615.54,
+      "target_z": 14.27
+    },
+    {
+      "category": "Utilities",
+      "month": "2024-01",
+      "total": 1492.29,
+      "target_z": 11.72
+    },
+    {
+      "category": "Groceries",
+      "month": "2024-09",
+      "total": 1869.83,
+      "target_z": 10.01
+    },
+    {
+      "category": "Health & Fitness",
+      "month": "2024-09",
+      "total": 1753.63,
+      "target_z": 13.04
+    },
+    {
+      "category": "Travel",
+      "month": "2024-04",
+      "total": 6589.41,
+      "target_z": 14.86
+    },
+    {
+      "category": "Transport",
+      "month": "2024-06",
+      "total": 1918.99,
+      "target_z": 11.11
+    },
+    {
+      "category": "Health & Fitness",
+      "month": "2023-02",
+      "total": 1188.87,
+      "target_z": 8.07
+    }
+  ]
+}

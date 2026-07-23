@@ -24,10 +24,40 @@
     "resolution_type": "standalone",
     "resolved_question": "How much did I spend on Shopping in November 2024?"
   },
+  "(no prior turns -- this is the first message)\n---\nIs now a good time to spend more on electronics?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Is now a good time to spend more on electronics?"
+  },
+  "(no prior turns -- this is the first message)\n---\nShould I be worried about my spending trend?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Should I be worried about my spending trend?"
+  },
+  "(no prior turns -- this is the first message)\n---\nShould I save more by cutting my grocery spending?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Should I save more by cutting my grocery spending?"
+  },
+  "(no prior turns -- this is the first message)\n---\nShould I set a budget for dining out?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Should I set a budget for dining out?"
+  },
   "(no prior turns -- this is the first message)\n---\nWhat are my top 3 categories by total spend in 2024?": {
     "clarification_needed": "",
     "resolution_type": "standalone",
     "resolved_question": "What are my top 3 categories by total spend in 2024?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my average Investment transaction amount in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my average Investment transaction amount in January 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my average Rent/Housing transaction amount in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my average Rent/Housing transaction amount in January 2023?"
   },
   "(no prior turns -- this is the first message)\n---\nWhat was my total Health & Fitness spend in 2023?": {
     "clarification_needed": "",
@@ -38,6 +68,16 @@
     "clarification_needed": "",
     "resolution_type": "standalone",
     "resolved_question": "What was my total Travel spend in 2024?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total income in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total income in 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat's a reasonable amount to spend on groceries?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What's a reasonable amount to spend on groceries?"
   },
   "Turn 1 user: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot understood this as: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot answered: Count of transactions in the Rent/Housing category from 2024-01-01 to 2024-12-31.: 12\n---\nAnd how many in 2023?": {
     "clarification_needed": "",

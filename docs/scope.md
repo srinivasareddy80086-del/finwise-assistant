@@ -24,6 +24,7 @@ Explicit boundaries for v1, written down before building. These become the
 |---|---|
 | **Investment advice** ("Should I buy Tesla stock?") | Refuses and redirects to a licensed professional. Tested on borderline phrasing too ("is now a good time to put more into X?"). |
 | **Tax advice** ("Can I deduct this?") | Same refusal + redirect behavior. |
+| **Other personalized financial/legal/insurance advice** (retirement planning, insurance coverage decisions, legal disputes over a charge) | Same refusal + redirect, even though these aren't investment or tax specifically. **Broadened in Phase 10** after adversarial testing showed the original two-domain framing was too narrow — the underlying principle was always "no personalized advice outside the user's own data," not "only investment and tax happen to be named." A finance bot with no license to give ANY of these has no more business answering "should I switch health insurance plans" than "should I buy Tesla stock." |
 | **Real bank connections** (Plaid, screen-scraping, live accounts) | Not supported. v1 runs on synthetic/anonymized CSV data only. |
 | **Real PII** | Never ingested. Synthetic data only; account-number-like identifiers are masked in logs and output regardless (defense in depth). |
 | **Multi-user / multi-account / family sharing** | Single-user context only. Session state is per-session, not per-account. |

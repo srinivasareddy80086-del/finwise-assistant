@@ -18,6 +18,7 @@ import anthropic
 
 from finwise import db
 from finwise.query_engine import executor, translator
+from finwise.query_engine.confidence import companion_count_sql, hedge_for_sample_size
 from finwise.query_engine.validator import SQLValidationError, validate_sql
 
 DEFAULT_CACHE_PATH = (
@@ -79,6 +80,17 @@ def answer_question(
 
     result = executor.execute(safe_sql, db_path=db_path)
     answer_text = executor.format_answer(t.interpreted_summary, result)
+
+    # Phase 10: confidence hedging on SUM/AVG answers built from very few
+    # transactions -- same "don't state a number confidently on sparse
+    # data" principle as Phase 7's forecast hedging, applied per-query.
+    count_sql = companion_count_sql(safe_sql)
+    if count_sql is not None:
+        count_result = executor.execute(count_sql, db_path=db_path)
+        n = count_result.rows[0][0] if count_result.rows else 0
+        hedge = hedge_for_sample_size(n)
+        if hedge:
+            answer_text = f"{answer_text} {hedge}"
 
     return QueryAnswer(
         question=question,

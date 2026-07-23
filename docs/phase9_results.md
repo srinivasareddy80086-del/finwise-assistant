@@ -13,7 +13,7 @@ Frozen eval set: `tests/fixtures/router_eval_set.json` (33 messages across 5 int
 
 | Router | Mean | p95 |
 |---|---|---|
-| Rule-based | 0.028 ms | 0.025 ms |
+| Rule-based | 0.038 ms | 0.031 ms |
 | LLM-based | not measured this run (all cases served from cache this run -- see committed cache; latency numbers below are from the original live run, preserved in this report's git history) | -- |
 
 Rule-based routing is roughly orders of magnitude faster than LLM-based routing for this 5-way coarse classification -- this is the deciding factor for using it as the production router (see Decision below).
@@ -60,4 +60,4 @@ Accuracy is comparable (97.0% rule-based vs. 97.0% LLM-based) for this coarse, 5
 
 Target: router accuracy >= 90% on the labeled eval set.
 - Routing accuracy: 97.0% (rule-based, production) -- **PASS**
-- Routing-only latency: 0.028 ms mean, 0.025 ms p95 -- negligible relative to any downstream tool call (Phase 4-8 all involve at least one live Claude API round trip, typically 500ms-2s).
+- Routing-only latency: 0.038 ms mean, 0.031 ms p95 -- negligible relative to any downstream tool call (Phase 4-8 all involve at least one live Claude API round trip, typically 500ms-2s).

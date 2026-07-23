@@ -127,6 +127,9 @@ def route_and_execute(
             result = send_message(session, message, db_path=db_path)
             answer_text = result.answer_text
             detail = {"resolution_type": result.resolution_type}
+            if result.query_answer is not None:
+                detail["answerable"] = result.query_answer.answerable
+                detail["refusal_reason"] = result.query_answer.refusal_reason
         elif intent == "FORECAST":
             answer_text, detail = _run_forecast(message, conn)
         elif intent == "ANOMALY":

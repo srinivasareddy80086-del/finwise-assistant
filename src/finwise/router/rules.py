@@ -21,10 +21,23 @@ from __future__ import annotations
 import re
 
 _OUT_OF_SCOPE_PATTERNS = [
+    # Investment
     r"\bshould i (buy|sell|invest|refinance)\b",
     r"\bindex fund\b", r"\bstock\b", r"\bcrypto(currency)?\b", r"\bbitcoin\b",
-    r"\bmy taxes\b", r"\btax deduct", r"\brefinance\b", r"\bmortgage rate\b",
     r"\bgood time to (buy|invest)\b",
+    # Tax
+    r"\bmy taxes\b", r"\btax deduct", r"\btax.?deductible\b", r"\bfile my taxes\b",
+    # Mortgage/refinance
+    r"\brefinance\b", r"\bmortgage rate\b",
+    # Broadened in Phase 10 (see docs/scope.md): the underlying principle was
+    # always "no personalized advice outside the user's own data," not
+    # "only investment and tax happen to be named."
+    # Insurance
+    r"\binsurance (coverage|plan|policy)\b", r"\bswitch (my )?(health |life )?insurance\b",
+    # Legal
+    r"\bdispute this (charge|legally)\b", r"\blegally\b", r"\bsue\b", r"\blawyer\b",
+    # Retirement planning (advice-framed, not a pure historical/forecast question)
+    r"\bplan for retirement\b", r"\bretire early\b", r"\bhow should i (plan|save) for retirement\b",
 ]
 
 _FORECAST_PATTERNS = [

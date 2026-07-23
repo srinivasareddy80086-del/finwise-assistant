@@ -9,5 +9,6 @@ anthropic>=0.40
 # Phase 5: NL-to-Query engine (SQL validation before execution)
 sqlglot>=25.0
 
-# Phase 6: anomaly detection (IsolationForest comparison)
+# Phase 6: anomaly detection (IsolationForest comparison, eval report charts)
 scikit-learn>=1.5
+matplotlib>=3.8

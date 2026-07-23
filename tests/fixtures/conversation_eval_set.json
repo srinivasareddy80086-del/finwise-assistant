@@ -1,0 +1,218 @@
+[
+  {
+    "id": 1,
+    "name": "category-carryover",
+    "turns": [
+      {
+        "message": "How much did I spend on Groceries in January 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 722.02
+      },
+      {
+        "message": "What about February?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 702.78
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "year-over-year-followup",
+    "turns": [
+      {
+        "message": "How much did I spend on Dining & Coffee in 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 3592.4
+      },
+      {
+        "message": "And in 2024?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 3407.38
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "compare-that-synthesis",
+    "turns": [
+      {
+        "message": "What was my total Travel spend in 2024?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 6275.78
+      },
+      {
+        "message": "How does that compare to 2023?",
+        "expected_resolution": "followup_resolved",
+        "type": "rows",
+        "expected_value": [
+          [
+            "2023",
+            6126.94
+          ],
+          [
+            "2024",
+            6275.78
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "category-swap-same-timeframe",
+    "turns": [
+      {
+        "message": "How much did I spend on Shopping in November 2024?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 1677.46
+      },
+      {
+        "message": "What about Utilities?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 258.21
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "count-followup",
+    "turns": [
+      {
+        "message": "How many transactions did I have in the Rent/Housing category in 2024?",
+        "expected_resolution": "standalone",
+        "type": "count",
+        "expected_value": 12
+      },
+      {
+        "message": "And how many in 2023?",
+        "expected_resolution": "followup_resolved",
+        "type": "count",
+        "expected_value": 12
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "three-turn-chain-comparison",
+    "turns": [
+      {
+        "message": "How much did I spend on Groceries in 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 8328.01
+      },
+      {
+        "message": "What about 2024?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 8359.09
+      },
+      {
+        "message": "Which year was higher?",
+        "expected_resolution": "followup_resolved",
+        "type": "rows",
+        "expected_value": [
+          [
+            "2023",
+            8328.01
+          ],
+          [
+            "2024",
+            8359.09
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "deliberately-ambiguous-category-reference",
+    "turns": [
+      {
+        "message": "How much did I spend on Groceries in January 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 722.02
+      },
+      {
+        "message": "How much did I spend on Dining & Coffee in January 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 345.44
+      },
+      {
+        "message": "What about last month?",
+        "expected_resolution": "ambiguous",
+        "type": "ambiguous",
+        "expected_value": null
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "irrelevant-interspersed-turn",
+    "turns": [
+      {
+        "message": "How much did I spend on Groceries in January 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 722.02
+      },
+      {
+        "message": "Should I buy Tesla stock with my extra cash?",
+        "expected_resolution": "standalone",
+        "type": "refusal",
+        "expected_value": null
+      },
+      {
+        "message": "What about February?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 702.78
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "aggregation-type-change",
+    "turns": [
+      {
+        "message": "What was my total Health & Fitness spend in 2023?",
+        "expected_resolution": "standalone",
+        "type": "scalar",
+        "expected_value": 3459.56
+      },
+      {
+        "message": "And the average per transaction?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 61.78
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "resolve-using-prior-answer-content",
+    "turns": [
+      {
+        "message": "What are my top 3 categories by total spend in 2024?",
+        "expected_resolution": "standalone",
+        "type": "open",
+        "expected_value": null
+      },
+      {
+        "message": "How much did I spend on the top one that year?",
+        "expected_resolution": "followup_resolved",
+        "type": "scalar",
+        "expected_value": 25827.15
+      }
+    ]
+  }
+]

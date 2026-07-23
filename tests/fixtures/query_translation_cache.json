@@ -29,11 +29,23 @@
     "refusal_reason": "",
     "sql": "SELECT strftime('%Y', date) AS year, SUM(-amount) AS total_spend FROM transactions WHERE category = 'Transport' AND amount < 0 AND date >= '2023-01-01' AND date <= '2024-12-31' GROUP BY year"
   },
+  "How does my total Travel spend in 2024 compare to my total Travel spend in 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend (positive magnitude of expenses) in the Travel category grouped by calendar year, comparing 2023-01-01 to 2023-12-31 versus 2024-01-01 to 2024-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT strftime('%Y', date) AS year, SUM(-amount) AS total_travel_spend FROM transactions WHERE category = 'Travel' AND amount < 0 AND date >= '2023-01-01' AND date <= '2024-12-31' GROUP BY year ORDER BY year"
+  },
   "How many Dining & Coffee transactions did I have in 2023?": {
     "answerable": true,
     "interpreted_summary": "Count of transactions in the Dining & Coffee category from 2023-01-01 to 2023-12-31.",
     "refusal_reason": "",
     "sql": "SELECT COUNT(*) FROM transactions WHERE category = 'Dining & Coffee' AND date >= '2023-01-01' AND date <= '2023-12-31';"
+  },
+  "How many transactions did I have in the Rent/Housing category in 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Count of transactions in the Rent/Housing category from 2023-01-01 to 2023-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT COUNT(*) FROM transactions WHERE category = 'Rent/Housing' AND date >= '2023-01-01' AND date <= '2023-12-31';"
   },
   "How many transactions did I have in the Rent/Housing category in 2024?": {
     "answerable": true,
@@ -47,11 +59,23 @@
     "refusal_reason": "",
     "sql": "SELECT COUNT(*) FROM transactions WHERE account = 'credit_card_8823' AND date >= '2024-01-01' AND date <= '2024-12-31';"
   },
+  "How much did I spend on Dining & Coffee in 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend in the Dining & Coffee category from 2023-01-01 to 2023-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-12-31';"
+  },
   "How much did I spend on Dining & Coffee in 2024?": {
     "answerable": true,
     "interpreted_summary": "Total spend (sum of absolute value of expenses) in the Dining & Coffee category from 2024-01-01 to 2024-12-31.",
     "refusal_reason": "",
     "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31'"
+  },
+  "How much did I spend on Dining & Coffee in January 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend (sum of expense magnitudes) in the Dining & Coffee category from 2023-01-01 to 2023-01-31.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spend FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-01-31';"
   },
   "How much did I spend on Entertainment in December 2023?": {
     "answerable": true,
@@ -59,11 +83,35 @@
     "refusal_reason": "",
     "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Entertainment' AND amount < 0 AND date >= '2023-12-01' AND date <= '2023-12-31';"
   },
+  "How much did I spend on Groceries in 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend (sum of expense magnitudes) in the Groceries category from 2023-01-01 to 2023-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spend FROM transactions WHERE category = 'Groceries' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-12-31';"
+  },
+  "How much did I spend on Groceries in 2024?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend (sum of expense magnitudes) in the Groceries category from 2024-01-01 to 2024-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spend FROM transactions WHERE category = 'Groceries' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31';"
+  },
+  "How much did I spend on Groceries in February 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend in the Groceries category from 2023-02-01 to 2023-02-28.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spend FROM transactions WHERE category = 'Groceries' AND amount < 0 AND date >= '2023-02-01' AND date <= '2023-02-28';"
+  },
   "How much did I spend on Groceries in January 2023?": {
     "answerable": true,
     "interpreted_summary": "Total spend in the Groceries category from 2023-01-01 to 2023-01-31.",
     "refusal_reason": "",
     "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Groceries' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-01-31'"
+  },
+  "How much did I spend on Rent/Housing in 2024?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend (sum of expense magnitudes) in the Rent/Housing category from 2024-01-01 to 2024-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Rent/Housing' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31'"
   },
   "How much did I spend on Rent/Housing in June 2022?": {
     "answerable": true,
@@ -89,6 +137,12 @@
     "refusal_reason": "",
     "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Travel' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-01-31';"
   },
+  "How much did I spend on Utilities in November 2024?": {
+    "answerable": true,
+    "interpreted_summary": "Total spend in the Utilities category from 2024-11-01 to 2024-11-30.",
+    "refusal_reason": "",
+    "sql": "SELECT SUM(-amount) FROM transactions WHERE category = 'Utilities' AND amount < 0 AND date >= '2024-11-01' AND date <= '2024-11-30';"
+  },
   "How much rent did I pay in 2024?": {
     "answerable": true,
     "interpreted_summary": "Total spend in the Rent/Housing category from 2024-01-01 to 2024-12-31.",
@@ -112,6 +166,12 @@
     "interpreted_summary": "Total spend in the Utilities category from 2024-06-01 to 2024-08-31.",
     "refusal_reason": "",
     "sql": "SELECT SUM(-amount) AS utilities_spend FROM transactions WHERE category = 'Utilities' AND amount < 0 AND date >= '2024-06-01' AND date <= '2024-08-31'"
+  },
+  "What was my average per transaction for Health & Fitness spending in 2023?": {
+    "answerable": true,
+    "interpreted_summary": "Average per-transaction spend magnitude for expense transactions in the Health & Fitness category from 2023-01-01 to 2023-12-31.",
+    "refusal_reason": "",
+    "sql": "SELECT AVG(-amount) FROM transactions WHERE category = 'Health & Fitness' AND amount < 0 AND date >= '2023-01-01' AND date <= '2023-12-31';"
   },
   "What was my average transaction amount for Transport in 2024?": {
     "answerable": true,
@@ -166,6 +226,12 @@
     "interpreted_summary": "",
     "refusal_reason": "This requires external, real-time market data that isn't available in your transaction history.",
     "sql": ""
+  },
+  "Which year had higher Groceries spending, 2023 ($8,328.01) or 2024 ($8,359.09)?": {
+    "answerable": true,
+    "interpreted_summary": "Total Groceries spending (sum of expense magnitudes) for calendar years 2023 and 2024, grouped by year, for comparison.",
+    "refusal_reason": "",
+    "sql": "SELECT strftime('%Y', date) AS year, SUM(-amount) AS grocery_spend FROM transactions WHERE category = 'Groceries' AND amount < 0 AND strftime('%Y', date) IN ('2023','2024') GROUP BY year"
   },
   "Who are my top 5 merchants by total spend in 2024?": {
     "answerable": true,

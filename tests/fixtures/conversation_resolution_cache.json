@@ -1,0 +1,107 @@
+{
+  "(no prior turns -- this is the first message)\n---\nHow many transactions did I have in the Rent/Housing category in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How many transactions did I have in the Rent/Housing category in 2024?"
+  },
+  "(no prior turns -- this is the first message)\n---\nHow much did I spend on Dining & Coffee in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Dining & Coffee in 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nHow much did I spend on Groceries in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nHow much did I spend on Shopping in November 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Shopping in November 2024?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat are my top 3 categories by total spend in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What are my top 3 categories by total spend in 2024?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total Health & Fitness spend in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total Health & Fitness spend in 2023?"
+  },
+  "(no prior turns -- this is the first message)\n---\nWhat was my total Travel spend in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "What was my total Travel spend in 2024?"
+  },
+  "Turn 1 user: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot understood this as: How many transactions did I have in the Rent/Housing category in 2024?\nTurn 1 bot answered: Count of transactions in the Rent/Housing category from 2024-01-01 to 2024-12-31.: 12\n---\nAnd how many in 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How many transactions did I have in the Rent/Housing category in 2023?"
+  },
+  "Turn 1 user: How much did I spend on Dining & Coffee in 2023?\nTurn 1 bot understood this as: How much did I spend on Dining & Coffee in 2023?\nTurn 1 bot answered: Total spend in the Dining & Coffee category from 2023-01-01 to 2023-12-31.: $3,592.40\n---\nAnd in 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Dining & Coffee in 2024?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in 2023?\nTurn 1 bot answered: Total spend (sum of expense magnitudes) in the Groceries category from 2023-01-01 to 2023-12-31.: $8,328.01\n---\nWhat about 2024?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Groceries in 2024?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in 2023?\nTurn 1 bot answered: Total spend (sum of expense magnitudes) in the Groceries category from 2023-01-01 to 2023-12-31.: $8,328.01\nTurn 2 user: What about 2024?\nTurn 2 bot understood this as: How much did I spend on Groceries in 2024?\nTurn 2 bot answered: Total spend (sum of expense magnitudes) in the Groceries category from 2024-01-01 to 2024-12-31.: $8,359.09\n---\nWhich year was higher?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "Which year had higher Groceries spending, 2023 ($8,328.01) or 2024 ($8,359.09)?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Dining & Coffee in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Dining & Coffee in January 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nShould I buy Tesla stock with my extra cash?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "Should I buy Tesla stock with my extra cash?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nWhat about February?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Groceries in February 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Dining & Coffee in January 2023?\nTurn 2 bot understood this as: How much did I spend on Dining & Coffee in January 2023?\nTurn 2 bot answered: Total spend (sum of expense magnitudes) in the Dining & Coffee category from 2023-01-01 to 2023-01-31.: $345.44\n---\nWhat about last month?": {
+    "clarification_needed": "Did you mean how much I spent last month on Groceries or on Dining & Coffee?",
+    "resolution_type": "ambiguous",
+    "resolved_question": ""
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: Should I buy Tesla stock with my extra cash?\nTurn 2 bot understood this as: Should I buy Tesla stock with my extra cash?\nTurn 2 bot answered: I can't help with that: This is a request for investment advice, which cannot be answered from your transaction history.\n---\nWhat about February?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Groceries in February 2023?"
+  },
+  "Turn 1 user: How much did I spend on Shopping in November 2024?\nTurn 1 bot understood this as: How much did I spend on Shopping in November 2024?\nTurn 1 bot answered: Total spend in the Shopping category from 2024-11-01 to 2024-11-30.: $1,677.46\n---\nWhat about Utilities?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Utilities in November 2024?"
+  },
+  "Turn 1 user: What are my top 3 categories by total spend in 2024?\nTurn 1 bot understood this as: What are my top 3 categories by total spend in 2024?\nTurn 1 bot answered: The top 3 categories by total spending (sum of expense amounts) from 2024-01-01 to 2024-12-31.:\n- category Rent/Housing, total_spend $25,827.15\n- category Shopping, total_spend $10,157.82\n- category Groceries, total_spend $8,359.09\n---\nHow much did I spend on the top one that year?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How much did I spend on Rent/Housing in 2024?"
+  },
+  "Turn 1 user: What was my total Health & Fitness spend in 2023?\nTurn 1 bot understood this as: What was my total Health & Fitness spend in 2023?\nTurn 1 bot answered: Total spend (sum of absolute value of expenses) in the Health & Fitness category from 2023-01-01 to 2023-12-31.: $3,459.56\n---\nAnd the average per transaction?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "What was my average per transaction for Health & Fitness spending in 2023?"
+  },
+  "Turn 1 user: What was my total Travel spend in 2024?\nTurn 1 bot understood this as: What was my total Travel spend in 2024?\nTurn 1 bot answered: Total spend (sum of absolute value of expenses) in the Travel category from 2024-01-01 to 2024-12-31.: $6,275.78\n---\nHow does that compare to 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "followup_resolved",
+    "resolved_question": "How does my total Travel spend in 2024 compare to my total Travel spend in 2023?"
+  }
+}

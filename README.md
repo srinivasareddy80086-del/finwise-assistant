@@ -66,5 +66,13 @@ cp .env.example .env   # then put your ANTHROPIC_API_KEY in .env (gitignored)
 ## Privacy
 
 Synthetic data only — no real PII. API keys live in `.env` (gitignored, never logged).
-Account-number-shaped strings are masked in logs and output as defense in depth.
-See [docs/scope.md](docs/scope.md) for the full policy.
+Every log line passes through automatic PII masking
+(`src/finwise/privacy/`) — account identifiers, card-number-shaped digit
+runs, SSN-shaped strings, and API keys are all redacted before reaching
+`logs/finwise.log`, applied at the logging layer so no call site has to
+remember to do it itself. Example: `account=credit_card_8823` is written to
+the log as `account=credit_card_****`. See
+[docs/scope.md](docs/scope.md) for the full policy and
+[docs/phase11_results.md](docs/phase11_results.md) for the implementation,
+a real before/after log example, and test evidence that secrets don't leak
+into logs or error traces.

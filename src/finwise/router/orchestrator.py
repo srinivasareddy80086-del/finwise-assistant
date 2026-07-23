@@ -36,6 +36,7 @@ from finwise.conversation.chat import send_message
 from finwise.conversation.session import Session
 from finwise.forecasting.forecaster import forecast_next_month_net, forecast_next_month_spend
 from finwise.guardrails.decline import build_limitation_response, build_out_of_scope_response
+from finwise.privacy.logging_config import get_logger
 from finwise.router.forecast_scope import check_scope
 from finwise.router.rules import classify
 
@@ -94,26 +95,41 @@ def _run_anomaly_check(conn: sqlite3.Connection) -> tuple[str, dict]:
     """Report every currently-flagged transaction-level anomaly in the
     stored history -- there's no "new incoming transaction" concept in this
     batch-oriented system, so "have I had anomalies" means "what's flagged
-    in what I have on record."""
+    in what I have on record."
+
+    Phase 11: each flag is written to the audit log INCLUDING the account
+    it occurred on -- a real fraud/anomaly system would need that for
+    follow-up, and it's exactly the kind of line that must never reach a
+    log file with a raw account identifier. get_logger()'s masking filter
+    handles this automatically; nothing here has to remember to mask
+    anything itself (see src/finwise/privacy/masking.py's docstring)."""
     category_baselines = {c: transaction_baseline(conn, c) for c in EXPENSE_CATEGORIES}
     merchant_lookup = {c: merchant_baselines(conn, c) for c in EXPENSE_CATEGORIES}
     placeholders = ",".join("?" for _ in EXPENSE_CATEGORIES)
     rows = conn.execute(
-        f"SELECT date, description, category, -amount FROM transactions "
+        f"SELECT date, description, category, -amount, account FROM transactions "
         f"WHERE amount < 0 AND category IN ({placeholders})",
         EXPENSE_CATEGORIES,
     ).fetchall()
     flagged = []
-    for date, desc, category, amount in rows:
+    for date, desc, category, amount, account in rows:
         mkey = merchant_key(desc.upper())
         baseline = merchant_lookup[category].get(mkey, category_baselines[category])
         if is_anomaly(amount, baseline):
-            flagged.append((date, desc, category, amount))
+            flagged.append((date, desc, category, amount, account))
     flagged.sort(reverse=True)
+
+    logger = get_logger("finwise.anomaly")
+    for date, desc, category, amount, account in flagged:
+        logger.info(
+            "Anomaly flagged: date=%s account=%s category=%s amount=%.2f description=%s",
+            date, account, category, amount, desc,
+        )
+
     if not flagged:
         return "No unusual transactions found in your history.", {"n_flagged": 0}
     lines = [f"Found {len(flagged)} unusual transaction(s):"]
-    for date, desc, category, amount in flagged[:10]:
+    for date, desc, category, amount, _account in flagged[:10]:
         lines.append(f"- {date}: {desc} ({category}), ${amount:,.2f}")
     return "\n".join(lines), {"n_flagged": len(flagged)}
 

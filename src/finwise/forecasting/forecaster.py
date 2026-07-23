@@ -28,6 +28,18 @@ from finwise.privacy.logging_config import get_logger
 MIN_HISTORY_MONTHS = 6
 _LOGGER = get_logger("finwise.forecasting")
 
+# Phase 12 follow-up: SARIMA fitting (7 candidate orders x up to 4 fits per
+# request -- the final forecast plus a 3-point walk-forward error check) was
+# measured at ~646ms and rerun from scratch on every FORECAST request even
+# though the underlying data hadn't changed. Cache key is (series_kind,
+# tuple(series)) -- keying on the series VALUES themselves (not e.g. a
+# transaction count or timestamp) means a cache entry is automatically
+# invalidated the moment monthly totals actually change, with no separate
+# invalidation logic to keep in sync. "Per account" in this single-user,
+# aggregate-only forecasting scope (see data.py) means per series kind: the
+# two series ever forecast are "spend" and "net".
+_FORECAST_CACHE: dict[tuple[str, tuple[float, ...]], ForecastResult] = {}
+
 
 @dataclass
 class ForecastResult:
@@ -62,7 +74,23 @@ def _estimate_error_margin(series: list[float], method: str, max_checks: int = 3
     return (sum(errors) / len(errors)) ** 0.5
 
 
-def forecast_series(series: list[float]) -> ForecastResult:
+def forecast_series(series: list[float], cache_key: str | None = None) -> ForecastResult:
+    """cache_key identifies which series this is ("spend" / "net"). Passing
+    None (the default, used by direct/test callers) skips the cache
+    entirely -- only the production entry points below opt in."""
+    if cache_key is not None:
+        entry_key = (cache_key, tuple(series))
+        cached = _FORECAST_CACHE.get(entry_key)
+        if cached is not None:
+            _LOGGER.info("Forecast cache hit: kind=%s n_months=%d", cache_key, len(series))
+            return cached
+        result = _forecast_series_uncached(series)
+        _FORECAST_CACHE[entry_key] = result
+        return result
+    return _forecast_series_uncached(series)
+
+
+def _forecast_series_uncached(series: list[float]) -> ForecastResult:
     n = len(series)
 
     if n < MIN_HISTORY_MONTHS:
@@ -110,9 +138,9 @@ def forecast_series(series: list[float]) -> ForecastResult:
 
 def forecast_next_month_spend(conn: sqlite3.Connection) -> ForecastResult:
     from finwise.forecasting.data import monthly_spend_series
-    return forecast_series(monthly_spend_series(conn))
+    return forecast_series(monthly_spend_series(conn), cache_key="spend")
 
 
 def forecast_next_month_net(conn: sqlite3.Connection) -> ForecastResult:
     from finwise.forecasting.data import monthly_net_series
-    return forecast_series(monthly_net_series(conn))
+    return forecast_series(monthly_net_series(conn), cache_key="net")

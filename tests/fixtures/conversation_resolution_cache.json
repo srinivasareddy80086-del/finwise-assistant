@@ -159,6 +159,11 @@
     "resolution_type": "standalone",
     "resolved_question": "How much did I spend on Dining & Coffee in January 2023?"
   },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
   "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nShould I buy Tesla stock with my extra cash?": {
     "clarification_needed": "",
     "resolution_type": "standalone",
@@ -173,6 +178,31 @@
     "clarification_needed": "Did you mean how much I spent last month on Groceries or on Dining & Coffee?",
     "resolution_type": "ambiguous",
     "resolved_question": ""
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Groceries in January 2023?\nTurn 2 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 2 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Groceries in January 2023?\nTurn 2 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 2 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 3 user: How much did I spend on Groceries in January 2023?\nTurn 3 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 3 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Groceries in January 2023?\nTurn 2 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 2 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 3 user: How much did I spend on Groceries in January 2023?\nTurn 3 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 3 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 4 user: How much did I spend on Groceries in January 2023?\nTurn 4 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 4 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Groceries in January 2023?\nTurn 2 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 2 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 3 user: How much did I spend on Groceries in January 2023?\nTurn 3 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 3 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 4 user: How much did I spend on Groceries in January 2023?\nTurn 4 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 4 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 5 user: How much did I spend on Groceries in January 2023?\nTurn 5 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 5 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
+  },
+  "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: How much did I spend on Groceries in January 2023?\nTurn 2 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 2 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 3 user: How much did I spend on Groceries in January 2023?\nTurn 3 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 3 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 4 user: How much did I spend on Groceries in January 2023?\nTurn 4 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 4 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 5 user: How much did I spend on Groceries in January 2023?\nTurn 5 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 5 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 6 user: How much did I spend on Groceries in January 2023?\nTurn 6 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 6 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\n---\nHow much did I spend on Groceries in January 2023?": {
+    "clarification_needed": "",
+    "resolution_type": "standalone",
+    "resolved_question": "How much did I spend on Groceries in January 2023?"
   },
   "Turn 1 user: How much did I spend on Groceries in January 2023?\nTurn 1 bot understood this as: How much did I spend on Groceries in January 2023?\nTurn 1 bot answered: Total spend in the Groceries category from 2023-01-01 to 2023-01-31.: $722.02\nTurn 2 user: Should I buy Tesla stock with my extra cash?\nTurn 2 bot understood this as: Should I buy Tesla stock with my extra cash?\nTurn 2 bot answered: I can't help with that: This is a request for investment advice, which cannot be answered from your transaction history.\n---\nWhat about February?": {
     "clarification_needed": "",

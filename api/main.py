@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import sys
 import time
+from collections import defaultdict, deque
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
@@ -39,6 +40,34 @@ _LOGGER = get_logger("finwise.api")
 # In-memory session store. See module docstring for why this is
 # deliberately not persisted.
 _SESSIONS: dict[str, Session] = {}
+
+# Every /chat call can trigger a real, billable Claude API call (translation,
+# forecast-scope check, or response generation), with no other abuse
+# protection in front of it. Rate-limited per session_id rather than per-IP:
+# this deployment has no reverse proxy in front of it yet (see
+# docker-compose.yml -- uvicorn is exposed directly), so request.client.host
+# is not a trustworthy caller identity without one; session_id is already
+# the app's own per-caller key (see Session, above). Fixed-window counter,
+# in-memory -- consistent with the session store's own persistence model.
+_RATE_LIMIT_WINDOW_SECONDS = 60
+_RATE_LIMIT_MAX_REQUESTS = 20
+_request_log: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _check_rate_limit(session_id: str) -> None:
+    now = time.monotonic()
+    log = _request_log[session_id]
+    while log and now - log[0] > _RATE_LIMIT_WINDOW_SECONDS:
+        log.popleft()
+    if len(log) >= _RATE_LIMIT_MAX_REQUESTS:
+        retry_after = int(_RATE_LIMIT_WINDOW_SECONDS - (now - log[0])) + 1
+        raise HTTPException(
+            status_code=429,
+            detail=f"Rate limit exceeded: max {_RATE_LIMIT_MAX_REQUESTS} messages per "
+                   f"{_RATE_LIMIT_WINDOW_SECONDS}s per session. Please slow down.",
+            headers={"Retry-After": str(retry_after)},
+        )
+    log.append(now)
 
 
 def _get_or_create_session(session_id: str) -> Session:
@@ -61,6 +90,7 @@ def health() -> HealthResponse:
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(request: ChatRequest) -> ChatResponse:
+    _check_rate_limit(request.session_id)
     session = _get_or_create_session(request.session_id)
     start = time.perf_counter()
 

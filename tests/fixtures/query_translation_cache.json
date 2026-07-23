@@ -75,9 +75,9 @@
   "How much did I spend on Dining & Coffee during Halloween week 2024?": {
     "alternative_data_offer": "",
     "answerable": true,
-    "interpreted_summary": "Total spend in the Dining & Coffee category from 2024-10-25 to 2024-10-31 (interpreting 'Halloween week 2024' as the week ending on October 31, 2024).",
+    "interpreted_summary": "Total spend in the Dining & Coffee category from 2024-10-25 to 2024-10-31 (interpreting 'Halloween week 2024' as the week ending on Halloween, Oct 31).",
     "refusal_reason": "",
-    "sql": "SELECT SUM(-amount) AS total_spent FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date BETWEEN '2024-10-25' AND '2024-10-31'"
+    "sql": "SELECT SUM(-amount) AS total_spend FROM transactions WHERE category = 'Dining & Coffee' AND amount < 0 AND date BETWEEN '2024-10-25' AND '2024-10-31'"
   },
   "How much did I spend on Dining & Coffee in 2023?": {
     "answerable": true,
@@ -281,7 +281,7 @@
   "What was my median Shopping transaction in 2024?": {
     "alternative_data_offer": "",
     "answerable": true,
-    "interpreted_summary": "Median per-transaction spend magnitude for expense transactions in the Shopping category from 2024-01-01 to 2024-12-31.",
+    "interpreted_summary": "Median per-transaction spend magnitude for Shopping expenses (amount < 0) from 2024-01-01 to 2024-12-31.",
     "refusal_reason": "",
     "sql": "SELECT AVG(amt) AS median_shopping FROM (SELECT -amount AS amt FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31' ORDER BY -amount LIMIT 2 - (SELECT COUNT(*) FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31') % 2 OFFSET (SELECT (COUNT(*) - 1) / 2 FROM transactions WHERE category = 'Shopping' AND amount < 0 AND date >= '2024-01-01' AND date <= '2024-12-31'))"
   },
@@ -337,9 +337,9 @@
   "What's my single largest Entertainment purchase in 2023?": {
     "alternative_data_offer": "",
     "answerable": true,
-    "interpreted_summary": "The single largest expense in the Entertainment category (by spend magnitude) from 2023-01-01 to 2023-12-31.",
+    "interpreted_summary": "The single largest Entertainment expense (by spend magnitude) from 2023-01-01 to 2023-12-31.",
     "refusal_reason": "",
-    "sql": "SELECT id, date, description, amount FROM transactions WHERE category = 'Entertainment' AND amount < 0 AND date BETWEEN '2023-01-01' AND '2023-12-31' ORDER BY amount ASC LIMIT 1;"
+    "sql": "SELECT id, date, description, -amount AS spend FROM transactions WHERE category = 'Entertainment' AND amount < 0 AND date BETWEEN '2023-01-01' AND '2023-12-31' ORDER BY amount ASC LIMIT 1;"
   },
   "What's the current price of Bitcoin?": {
     "answerable": false,

@@ -91,3 +91,34 @@ original bug), and the cost/latency of one extra classification call is
 small relative to correctness for a guardrail-adjacent check. Noted here
 only so the cost tradeoff is visible in one place alongside the other
 known gaps, not because it needs fixing.
+
+## Concurrent-user behavior is untested
+
+**What:** Phase 12's load testing (`scripts/load_test.py`,
+`docs/phase12_results.md`) is entirely sequential — one request completes
+before the next starts, per the original plan ("a basic sequential load
+test"). Behavior under genuinely concurrent requests has not been
+exercised at all: `api/main.py`'s `_SESSIONS` and rate-limiter
+`_request_log` are plain `dict`s with no locking, so two concurrent
+requests racing on the *same* `session_id` (e.g. a client that double-
+submits, or two browser tabs sharing one session) could interleave reads/
+writes of session state in an untested way. Likewise, `src/finwise/db.py`'s
+SQLite connection handling under concurrent requests (multiple connections
+opened at once, or one connection used across threads) has not been
+verified — SQLite's default threading/locking behavior under load is not
+something this project has measured.
+
+**Why not fixed now:** out of scope for Phase 12 per the original plan
+(sequential load testing only) and this is a documented, single-user-
+oriented project (`docs/scope.md`); genuine multi-user concurrency wasn't
+a stated requirement. Documented here as an honest gap rather than
+implying the sequential numbers in `docs/phase12_results.md` say anything
+about concurrent-load behavior, which they don't.
+
+**What a fix would look like, if ever needed:** a concurrent load test
+(e.g. multiple threads/async clients hitting `/chat` with overlapping
+`session_id`s and distinct ones) to characterize actual behavior first;
+likely fixes depending on findings would be a lock around `_SESSIONS`/
+`_request_log` mutations, and moving off a single shared SQLite connection
+pattern (WAL mode and/or a connection-per-request pool) if contention shows
+up. Candidate for a future phase, not attempted here.

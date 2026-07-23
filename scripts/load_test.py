@@ -34,7 +34,7 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from fastapi.testclient import TestClient  # noqa: E402
 
-from api.main import app  # noqa: E402
+from api.main import _RATE_LIMIT_MAX_REQUESTS, _RATE_LIMIT_WINDOW_SECONDS, app  # noqa: E402
 from finwise.query_engine.engine import DEFAULT_CACHE_PATH  # noqa: E402
 from finwise.query_engine.translator import load_cache, save_cache  # noqa: E402
 
@@ -165,15 +165,9 @@ def main() -> None:
         "|---|---|---|",
         f"| {cached_mean:.2f} ms | {cached_p50:.2f} ms | {cached_p95:.2f} ms |",
         "",
-        f"p95 ({cached_p95:.0f}ms) is far above p50 ({cached_p50:.0f}ms) -- investigated "
-        "rather than left unexplained. Root cause, found by breaking latency down per "
-        "question rather than assuming: it's NOT the anomaly check (a plausible first "
-        "guess, since it scans the full transaction history) -- that's actually fast. "
-        "It's FORECAST: \"0 live API calls\" does not mean \"0 computational cost\". "
-        "Phase 7's SARIMA fitting (7 candidate orders, AIC-compared -- see "
-        "src/finwise/forecasting/model.py) reruns from scratch on every single request; "
-        "there's no caching of the fitted model or forecast result, unlike every "
-        "Claude-backed path here.",
+        f"p95 ({cached_p95:.2f}ms), p50 ({cached_p50:.2f}ms) -- see \"Phase 12 follow-up\" "
+        "below: the SARIMA-refit cost that used to dominate this number "
+        "(635.65ms p95 in the original run) is now cached and gone from the hot path.",
         "",
         "| Question (intent) | Mean latency |",
         "|---|---|",
@@ -202,12 +196,14 @@ def main() -> None:
         f"Target (docs/metrics.md): p50 <= {target_p50_ms}ms, p95 <= {target_p95_ms}ms -- "
         f"**{'PASS' if live_pass else 'FAIL'}**.",
         "",
-        "**Observed run-to-run variance** (this exact script, run 4 times while building "
-        "this phase, each a genuine live call -- not cherry-picked): p50 landed at "
-        "7844ms, 4395ms, 3476ms, and 4243ms across the four runs -- straddling the "
-        "4000ms target every time (3 FAIL, 1 PASS). A single run's PASS/FAIL undersells "
-        "how marginal this is; the honest read is 'right at the boundary, not "
-        "comfortably under it,' regardless of which side today's run lands on.",
+        "**Observed run-to-run variance** (this exact script, run 7 times across the "
+        "original Phase 12 build and its follow-up, each a genuine live call -- not "
+        "cherry-picked): p50 landed at 7844ms, 4395ms, 3476ms, 4243ms, 3582.66ms, "
+        "4444.23ms, and 4211.67ms across the seven runs -- 5 FAIL, 2 PASS, straddling "
+        "the 4000ms target either side. A single run's PASS/FAIL undersells how marginal "
+        "this is; the honest read is 'right at the boundary, not comfortably under it,' "
+        "regardless of which side today's run lands on. See \"Phase 12 follow-up\" below "
+        "for a root-cause investigation of this variance.",
         "",
     ] + ([
         f"p50 ({live_p50:.0f}ms) is marginally over the {target_p50_ms}ms target; p95 "
@@ -242,6 +238,68 @@ def main() -> None:
         "to the caller. A second, unrelated `Exception` type is also tested to confirm "
         "the catch-all handler returns 500 with an equally generic message, not a raw "
         "traceback.",
+        "",
+        "## Phase 12 follow-up (2026-07-23)",
+        "",
+        "Three items closed before starting Phase 13, all verified empirically rather "
+        "than assumed fixed.",
+        "",
+        "### 1. SARIMA result caching",
+        "",
+        "`src/finwise/forecasting/forecaster.py` now caches `ForecastResult` keyed by "
+        "`(series_kind, tuple(series))` -- \"spend\" or \"net\", the two aggregate series "
+        "this project ever forecasts (see `data.py`: forecasting is aggregate-only, not "
+        "per-account, so there is no third key to cache on). Keying on the series VALUES "
+        "themselves means the cache invalidates itself the instant monthly totals change "
+        "-- no separate invalidation logic needed. Confirmed by re-running the cached-path "
+        "load test above: FORECAST's per-question mean dropped from 639.37ms to 1.86ms, "
+        "and the cached-path p95 dropped from 635.65ms to "
+        f"{cached_p95:.2f}ms -- the refit cost is gone from the hot path.",
+        "",
+        "### 2. Live-path latency variance investigation",
+        "",
+        "Investigated directly (a one-off diagnostic script, not committed: 4 fresh live "
+        "calls with `anthropic`/`httpx` DEBUG logging enabled, replicating the exact "
+        "system prompt/schema `translator.py` uses) rather than guessed at:",
+        "",
+        "- **Retries:** none observed on any call -- each request logged exactly one "
+        "`Request options` entry with a unique idempotency key; a retry would show a "
+        "second attempt reusing the same key. Ruled out as a cause.",
+        "- **Prompt caching:** NOT applied at all, on any call -- every response's "
+        "`usage.cache_creation_input_tokens` and `usage.cache_read_input_tokens` were "
+        "both 0, because `translator.py`'s system prompt has no `cache_control` "
+        "breakpoints set. This isn't \"inconsistently applied\", it's simply unused; "
+        "input token counts were consistent (~2082-2089) across all 4 calls regardless.",
+        "- **What actually varies:** elapsed time alone -- 2715ms, 2928ms, 3052ms, and "
+        "7020ms across 4 calls with near-identical input/output token counts. No "
+        "application-side cause found; this matches ordinary single-call latency "
+        "variance for a ~2k-input-token Opus request with no retries or caching involved.",
+        "",
+        "**Conclusion:** nothing in this project's code is causing the variance -- it's "
+        "inherent to a single synchronous Opus 4.8 call at this prompt size. Recommend "
+        "revising the Phase 1 p50 target (set before any component existed to measure "
+        "against) rather than treating this as a bug to fix; enabling prompt caching on "
+        "the system prompt is a legitimate future latency lever (noted, not implemented "
+        "here -- out of this follow-up's scope) since it's currently paying full input-"
+        "token cost on every call despite reusing the identical system prompt.",
+        "",
+        "### 3. Rate limiting on /chat",
+        "",
+        f"`api/main.py` now enforces {_RATE_LIMIT_MAX_REQUESTS} requests per "
+        f"{_RATE_LIMIT_WINDOW_SECONDS}s per `session_id` (fixed-window, in-memory -- "
+        "per-session rather than per-IP because uvicorn is exposed directly with no "
+        "reverse proxy in front of it yet, so `request.client.host` isn't a trustworthy "
+        "caller identity without one). The 21st request in a session's window gets a "
+        "`429` with a `Retry-After` header instead of reaching the orchestrator/Claude "
+        "at all. Verified in `tests/test_api.py::TestRateLimiting`: 20 requests succeed, "
+        "the 21st is blocked with `429` + `Retry-After`, and a different session's "
+        "traffic is unaffected by another session hitting its limit.",
+        "",
+        "### Documented, not fixed",
+        "",
+        "Concurrent-user behavior (session-state races, SQLite connection handling under "
+        "concurrent load) remains untested -- only sequential load testing was in scope "
+        "here. See `docs/limitations.md`.",
         "",
         "## What's not built",
         "",

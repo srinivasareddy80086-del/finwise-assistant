@@ -87,6 +87,38 @@ class TestChatValidation:
         assert r.status_code == 422
 
 
+class TestRateLimiting:
+    """Phase 12 follow-up: /chat triggers real, billable Claude API calls
+    with no other abuse protection -- rate-limited per session_id (see
+    api/main.py's _check_rate_limit). Reuses one cached question so this
+    test makes 0 live API calls itself."""
+
+    def test_excessive_requests_in_one_session_are_blocked(self):
+        from api.main import _RATE_LIMIT_MAX_REQUESTS
+
+        session_id = "test-ratelimit-1"
+        message = "How much did I spend on Groceries in January 2023?"
+
+        for _ in range(_RATE_LIMIT_MAX_REQUESTS):
+            r = client.post("/chat", json={"message": message, "session_id": session_id})
+            assert r.status_code == 200
+
+        r = client.post("/chat", json={"message": message, "session_id": session_id})
+        assert r.status_code == 429
+        assert "Retry-After" in r.headers
+        assert "Rate limit exceeded" in r.json()["detail"]
+
+    def test_a_different_session_is_not_blocked_by_another_sessions_traffic(self):
+        from api.main import _RATE_LIMIT_MAX_REQUESTS
+
+        message = "How much did I spend on Groceries in January 2023?"
+        for _ in range(_RATE_LIMIT_MAX_REQUESTS + 1):
+            client.post("/chat", json={"message": message, "session_id": "test-ratelimit-2"})
+
+        r = client.post("/chat", json={"message": message, "session_id": "test-ratelimit-3"})
+        assert r.status_code == 200
+
+
 class TestSimulatedClaudeAPIFailure:
     """docs/metrics.md Phase 12 requirement: behavior on a simulated Claude
     API failure or timeout. Forces the REAL failure path (mocked client

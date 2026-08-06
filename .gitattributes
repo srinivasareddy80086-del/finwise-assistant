@@ -1,0 +1,6 @@
+# Normalize line endings for text files across contributors' OSes.
+* text=auto eol=lf
+
+# Never diff/merge as text.
+*.png binary
+*.db binary
